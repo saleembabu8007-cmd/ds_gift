@@ -1,0 +1,13 @@
+# OS and editor clutter
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+.vscode/
+
+# Node tooling for the gift-box layer scripts (install with npm i sharp when needed)
+node_modules/
+
+# Local secrets, never commit
+.env
+.env.*

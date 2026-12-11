@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<!-- Source for assets/ds-yearend-hero-bg.png (rendered at 1200 x 1400 = 2x of 600 x 700). -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;padding:0;background:#fff}svg{display:block}</style></head>
+<body>
+<svg width="1200" height="1400" viewBox="0 0 600 700" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#D9F0F2"/>
+      <stop offset="0.42" stop-color="#EAF7F8"/>
+      <stop offset="0.80" stop-color="#F8FCFC"/>
+      <stop offset="1" stop-color="#FFFFFF"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="300" cy="500" r="250" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="0.55" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topglow" cx="300" cy="190" r="260" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bandL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#08A5B5" stop-opacity="0.20"/>
+      <stop offset="0.7" stop-color="#08A5B5" stop-opacity="0.05"/>
+      <stop offset="1" stop-color="#08A5B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="bandR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#08A5B5" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#08A5B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lineL" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#08A5B5" stop-opacity="0.55"/>
+      <stop offset="1" stop-color="#08A5B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="lineR" x1="1" y1="0" x2="0" y2="0">
+      <stop offset="0" stop-color="#08A5B5" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#08A5B5" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="1"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="600" height="700" fill="url(#base)"/>
+  <rect width="600" height="700" fill="url(#topglow)"/>
+
+  <!-- lower-left flowing band + hairlines -->
+  <path d="M0 470 C 90 500, 150 590, 300 640 C 360 660, 420 668, 470 700 L 0 700 Z" fill="url(#bandL)"/>
+  <path d="M0 438 C 110 470, 170 575, 320 628 C 380 648, 440 660, 500 700" fill="none" stroke="url(#lineL)" stroke-width="1.1"/>
+  <path d="M0 492 C 90 520, 160 600, 290 650 C 340 668, 390 680, 430 700" fill="none" stroke="url(#lineL)" stroke-width="0.8"/>
+  <path d="M0 520 C 70 548, 130 612, 240 662 C 270 676, 300 688, 330 700" fill="none" stroke="url(#lineL)" stroke-width="0.6"/>
+
+  <!-- right-edge flowing band + hairlines -->
+  <path d="M600 250 C 540 320, 515 420, 548 510 C 562 548, 584 580, 600 596 Z" fill="url(#bandR)"/>
+  <path d="M600 226 C 528 300, 498 412, 534 512 C 550 556, 578 592, 600 612" fill="none" stroke="url(#lineR)" stroke-width="1"/>
+  <path d="M600 290 C 556 344, 538 420, 560 494 C 570 528, 586 556, 600 572" fill="none" stroke="url(#lineR)" stroke-width="0.7"/>
+
+  <!-- soft studio glow behind the gift -->
+  <rect width="600" height="700" fill="url(#glow)"/>
+
+  <!-- dissolve into the white letter section -->
+  <rect y="610" width="600" height="90" fill="url(#fade)"/>
+</svg>
+</body></html>

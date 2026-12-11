@@ -1,0 +1,7 @@
+InterVariable-latin.woff2 is a Latin subset (weights 400–700) of the Inter typeface.
+
+Inter — Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
+Licensed under the SIL Open Font License, Version 1.1.
+Full licence text: https://openfontlicense.org/open-font-license-official-text/
+
+The OFL permits use, bundling and self-hosting with web pages, including commercial use.
