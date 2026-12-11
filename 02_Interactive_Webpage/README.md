@@ -102,6 +102,14 @@ All visible copy is plain text in `index.html`:
 - After the reveal, focus moves to "Thank you, Doctor." and a polite live region announces the e-book.
 - No sound, no autoplay media, no flashing. Background movement pauses once the e-book is shown.
 
+## Sound
+
+Five short cues in `assets/sounds/` (tap, ribbon, lid, reveal, settle; about 590 KB of WAV in total). They are
+synthesised by `tools/sounds/make-sounds.js` (`node make-sounds.js ../../assets/sounds`), so there is no third-party
+audio to license. They download in the background after the page loads and never play before the visitor's
+first tap or key press. The speaker button in the top-right corner mutes them, and the choice is remembered
+on that device. The page works the same with sound off, blocked or unsupported.
+
 ## External dependencies
 
 None at runtime. Inter is bundled under the SIL Open Font License (see `assets/fonts/OFL-NOTICE.txt`).
