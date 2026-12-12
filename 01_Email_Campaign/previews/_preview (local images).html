@@ -4,13 +4,15 @@
   DoctorShield · 2026 Year-End Appreciation Email
   Subject: A Year-End Gift from DoctorShield: A Year of Knowledge
 
-  BEFORE SENDING:
+  BEFORE SENDING — replace every placeholder (search for the capitalised names):
   1. CAMPAIGN_PAGE_URL ... CTA link (2 places: Outlook VML button + HTML button)
   2. UNSUBSCRIBE_URL ..... ESP unsubscribe merge tag / link (footer)
+  3. WEB_VERSION_URL ..... ESP "view in browser" merge tag (top of email)
+  4. IMAGE_BASE_URL ...... HTTPS folder where /assets images are hosted, no trailing slash
+                           (8 occurrences, incl. CSS backgrounds and the Outlook VML hero fill)
   3. Footer: optional slots for the registered address and the permission reminder are marked
      with HTML comments; they render nothing until filled in.
-  4. Images: upload /assets/*.png|jpg to the ASSET BASE below (or change the base everywhere):
-       ../assets/
+  5. Images to host at IMAGE_BASE_URL:
        - ds-logo.png                  (753 x 189, shown at 168 x 42 and 120 x 30)
        - ds-yearend-hero-bg.jpg       (1200 x 1400, shown at 600 x 700)
        - ds-yearend-gift-box.png      (760 x 600 transparent PNG, shown at 380 x 300)
@@ -46,10 +48,19 @@
     u + #body a { color: inherit; text-decoration: none; }
     .btn-td:hover, .btn:hover { background-color: #0BB4C5 !important; }
     .f-link:hover { color: #08A5B5 !important; }
+    /* forced dark mode: keep the CTA and key text on-brand and legible */
+    [data-ogsb] .btn-td, [data-ogsb] .btn { background-color: #08A5B5 !important; }
+    [data-ogsc] .btn { color: #132766 !important; }
+    [data-ogsc] .navy-t { color: #132766 !important; }
+    @media (prefers-color-scheme: dark) {
+      .btn-td, .btn { background-color: #08A5B5 !important; }
+      .btn { color: #132766 !important; }
+    }
 
     @media only screen and (max-width: 620px) {
       .container { width: 100% !important; }
       .shell { padding: 0 !important; }
+      .webv { padding: 10px 16px !important; }
       .px { padding-left: 24px !important; padding-right: 24px !important; }
       .hero-h1 { font-size: 31px !important; line-height: 38px !important; letter-spacing: -0.6px !important; }
       .hero-sub { font-size: 16px !important; line-height: 25px !important; }
@@ -82,6 +93,13 @@
       <td class="shell" align="center" style="padding:32px 12px 32px 12px;">
 
         <!--[if mso]><table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" align="center"><tr><td><![endif]-->
+        <table class="container" role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px;">
+          <tr>
+            <td class="webv" align="center" style="padding:0 0 12px 0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#475569;">
+              <a href="WEB_VERSION_URL" target="_blank" style="color:#475569; text-decoration:underline;">View this email in your browser</a>
+            </td>
+          </tr>
+        </table>
         <table class="container" role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px; background-color:#FFFFFF;">
 
           <!-- ============ A · HERO ============ -->
@@ -112,7 +130,7 @@
                   <tr>
                     <td align="center" style="padding:26px 20px 0 20px;">
                       <!-- Gift box: transparent PNG, 2x -->
-                      <img class="hero-gift" src="../assets/ds-yearend-gift-box.png" width="380" height="300" alt="A teal gift box tied with a champagne-gold satin ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:15px; line-height:22px; color:#2E4466;">
+                      <img class="hero-gift" src="../assets/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a champagne-gold ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
                     </td>
                   </tr>
                   <tr>
