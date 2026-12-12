@@ -5,14 +5,12 @@
   Subject: A Year-End Gift from DoctorShield: A Year of Knowledge
 
   BEFORE SENDING — replace every placeholder (search for the capitalised names):
-  1. CAMPAIGN_PAGE_URL ... CTA link (2 places: Outlook VML button + HTML button)
-  2. UNSUBSCRIBE_URL ..... ESP unsubscribe merge tag / link (footer)
-  3. WEB_VERSION_URL ..... ESP "view in browser" merge tag (top of email)
-  4. IMAGE_BASE_URL ...... HTTPS folder where /assets images are hosted, no trailing slash
+  1. CAMPAIGN_PAGE_URL ... CTA link (4 places: hero + gift section, each Outlook VML + HTML button)
+  2. IMAGE_BASE_URL ...... HTTPS folder where /assets images are hosted, no trailing slash
                            (8 occurrences, incl. CSS backgrounds and the Outlook VML hero fill)
   3. Footer: optional slots for the registered address and the permission reminder are marked
      with HTML comments; they render nothing until filled in.
-  5. Images to host at IMAGE_BASE_URL:
+  3. Images to host at IMAGE_BASE_URL:
        - ds-logo.png                  (753 x 189, shown at 168 x 42 and 120 x 30)
        - ds-yearend-hero-bg.jpg       (1200 x 1400, shown at 600 x 700)
        - ds-yearend-gift-box.png      (760 x 600 transparent PNG, shown at 380 x 300)
@@ -46,26 +44,25 @@
     a { text-decoration: none; }
     a[x-apple-data-detectors], #MessageViewBody a { color: inherit !important; text-decoration: none !important; font-size: inherit !important; font-family: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
     u + #body a { color: inherit; text-decoration: none; }
-    .btn-td:hover, .btn:hover { background-color: #0BB4C5 !important; }
+    .btn-td:hover, .btn:hover, .btn-h:hover { background-color: #05707B !important; }
     .f-link:hover { color: #08A5B5 !important; }
     /* forced dark mode: keep the CTA and key text on-brand and legible */
-    [data-ogsb] .btn-td, [data-ogsb] .btn { background-color: #08A5B5 !important; }
-    [data-ogsc] .btn { color: #132766 !important; }
+    [data-ogsb] .btn-td, [data-ogsb] .btn, [data-ogsb] .btn-h { background-color: #06808D !important; }
+    [data-ogsc] .btn, [data-ogsc] .btn-h { color: #FFFFFF !important; }
     [data-ogsc] .navy-t { color: #132766 !important; }
     @media (prefers-color-scheme: dark) {
-      .btn-td, .btn { background-color: #08A5B5 !important; }
-      .btn { color: #132766 !important; }
+      .btn-td, .btn, .btn-h { background-color: #06808D !important; }
+      .btn, .btn-h { color: #FFFFFF !important; }
     }
 
     @media only screen and (max-width: 620px) {
       .container { width: 100% !important; }
       .shell { padding: 0 !important; }
-      .webv { padding: 10px 16px !important; }
       .px { padding-left: 24px !important; padding-right: 24px !important; }
       .hero-h1 { font-size: 31px !important; line-height: 38px !important; letter-spacing: -0.6px !important; }
       .hero-sub { font-size: 16px !important; line-height: 25px !important; }
       .hero-gift { width: 300px !important; height: auto !important; }
-      .hero-gap { height: 44px !important; }
+      .hero-gap { height: 28px !important; }
       .body-top { padding-top: 16px !important; padding-bottom: 40px !important; }
       .band { padding-top: 40px !important; padding-bottom: 44px !important; }
       .gift-h2 { font-size: 26px !important; line-height: 33px !important; }
@@ -93,13 +90,6 @@
       <td class="shell" align="center" style="padding:32px 12px 32px 12px;">
 
         <!--[if mso]><table role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" align="center"><tr><td><![endif]-->
-        <table class="container" role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px;">
-          <tr>
-            <td class="webv" align="center" style="padding:0 0 12px 0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; color:#475569;">
-              <a href="WEB_VERSION_URL" target="_blank" style="color:#475569; text-decoration:underline;">View this email in your browser</a>
-            </td>
-          </tr>
-        </table>
         <table class="container" role="presentation" width="600" border="0" cellpadding="0" cellspacing="0" style="width:600px; max-width:600px; background-color:#FFFFFF;">
 
           <!-- ============ A · HERO ============ -->
@@ -113,12 +103,12 @@
               <div>
                 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                   <tr>
-                    <td align="center" style="padding:44px 0 0 0;">
+                    <td align="center" style="padding:38px 0 0 0;">
                       <img src="../assets/ds-logo.png" width="168" height="42" alt="DoctorShield" style="display:block; width:168px; height:42px; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:20px; font-weight:700; line-height:42px; color:#132766;">
                     </td>
                   </tr>
                   <tr>
-                    <td class="px" align="center" style="padding:44px 40px 0 40px;">
+                    <td class="px" align="center" style="padding:36px 40px 0 40px;">
                       <h1 class="hero-h1" style="margin:0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:40px; line-height:48px; font-weight:700; letter-spacing:-1px; color:#132766; mso-line-height-rule:exactly;">A little something<br>for you, Doctor.</h1>
                     </td>
                   </tr>
@@ -128,13 +118,32 @@
                     </td>
                   </tr>
                   <tr>
-                    <td align="center" style="padding:26px 20px 0 20px;">
+                    <td align="center" style="padding:16px 20px 0 20px;">
                       <!-- Gift box: transparent PNG, 2x -->
                       <img class="hero-gift" src="../assets/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a champagne-gold ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
                     </td>
                   </tr>
                   <tr>
-                    <td class="hero-gap" height="74" style="height:74px; font-size:0; line-height:0;">&nbsp;</td>
+                    <td align="center" style="padding:20px 20px 0 20px;">
+                      <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="center">
+                        <tr>
+                          <td class="btn-td" align="center" bgcolor="#06808D" style="border-radius:6px; background-color:#06808D;">
+                            <!--[if mso]>
+                            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://dsgift.vercel.app/02_Interactive_Webpage/" style="height:52px; v-text-anchor:middle; width:250px;" arcsize="12%" stroke="f" fillcolor="#06808D">
+                              <w:anchorlock/>
+                              <center style="color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; letter-spacing:0.5px;">UNWRAP YOUR GIFT &nbsp;&rarr;</center>
+                            </v:roundrect>
+                            <![endif]-->
+                            <!--[if !mso]><!-->
+                            <a class="btn-h" href="https://dsgift.vercel.app/02_Interactive_Webpage/" target="_blank" style="display:inline-block; padding:16px 32px; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:600; letter-spacing:0.5px; color:#FFFFFF; text-decoration:none; text-align:center; border-radius:6px; background-color:#06808D;">UNWRAP YOUR GIFT&nbsp;&nbsp;<span style="font-size:17px; line-height:20px;">&rarr;</span></a>
+                            <!--<![endif]-->
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                  <tr>
+                    <td class="hero-gap" height="28" style="height:28px; font-size:0; line-height:0;">&nbsp;</td>
                   </tr>
                 </table>
               </div>
@@ -182,16 +191,16 @@
                     <!-- CTA button -->
                     <table role="presentation" border="0" cellpadding="0" cellspacing="0" align="left" class="btn-wrap">
                       <tr>
-                        <td class="btn-td" align="center" bgcolor="#08A5B5" style="border-radius:6px; background-color:#08A5B5;">
-                          <!--[if mso]>
-                          <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="CAMPAIGN_PAGE_URL" style="height:52px; v-text-anchor:middle; width:420px;" arcsize="12%" stroke="f" fillcolor="#08A5B5">
-                            <w:anchorlock/>
-                            <center style="color:#132766; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold;">UNWRAP YOUR GIFT &ndash; READ THE E-BOOK &nbsp;&rarr;</center>
-                          </v:roundrect>
-                          <![endif]-->
-                          <!--[if !mso]><!-->
-                          <a class="btn" href="CAMPAIGN_PAGE_URL" target="_blank" style="display:inline-block; padding:16px 26px; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:600; letter-spacing:0.2px; color:#132766; text-decoration:none; text-align:center; border-radius:6px; background-color:#08A5B5;">UNWRAP YOUR GIFT &ndash;<span class="m-br" style="display:none;"></span><span class="m-hide">&nbsp;</span>READ THE E&#8209;BOOK&nbsp;&nbsp;<span style="font-size:17px; line-height:20px;">&rarr;</span></a>
-                          <!--<![endif]-->
+                        <td class="btn-td" align="center" bgcolor="#06808D" style="border-radius:6px; background-color:#06808D;">
+                            <!--[if mso]>
+                            <v:roundrect xmlns:v="urn:schemas-microsoft-com:vml" xmlns:w="urn:schemas-microsoft-com:office:word" href="https://dsgift.vercel.app/02_Interactive_Webpage/" style="height:52px; v-text-anchor:middle; width:250px;" arcsize="12%" stroke="f" fillcolor="#06808D">
+                              <w:anchorlock/>
+                              <center style="color:#FFFFFF; font-family:Arial, Helvetica, sans-serif; font-size:15px; font-weight:bold; letter-spacing:0.5px;">UNWRAP YOUR GIFT &nbsp;&rarr;</center>
+                            </v:roundrect>
+                            <![endif]-->
+                            <!--[if !mso]><!-->
+                            <a class="btn" href="https://dsgift.vercel.app/02_Interactive_Webpage/" target="_blank" style="display:inline-block; padding:16px 32px; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:15px; line-height:20px; font-weight:600; letter-spacing:0.5px; color:#FFFFFF; text-decoration:none; text-align:center; border-radius:6px; background-color:#06808D;">UNWRAP YOUR GIFT&nbsp;&nbsp;<span style="font-size:17px; line-height:20px;">&rarr;</span></a>
+                            <!--<![endif]-->
                         </td>
                       </tr>
                     </table>
@@ -223,7 +232,7 @@
               </table>
 
               <p style="margin:0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:13px; line-height:22px; font-weight:500; color:#132766;">
-                <a class="f-link" href="https://my.doctorshield.com/privacy-policy" target="_blank" style="color:#132766; text-decoration:none;">Privacy Policy</a><span style="color:#A3B1BF;">&nbsp;&nbsp;&#124;&nbsp;&nbsp;</span><a class="f-link" href="https://my.doctorshield.com/terms-of-use" target="_blank" style="color:#132766; text-decoration:none;">Terms of Use</a><span style="color:#A3B1BF;">&nbsp;&nbsp;&#124;&nbsp;&nbsp;</span><a class="f-link" href="UNSUBSCRIBE_URL" target="_blank" style="color:#132766; text-decoration:none;">Unsubscribe</a>
+                <a class="f-link" href="https://my.doctorshield.com/privacy-policy" target="_blank" style="color:#132766; text-decoration:none;">Privacy Policy</a><span style="color:#A3B1BF;">&nbsp;&nbsp;&#124;&nbsp;&nbsp;</span><a class="f-link" href="https://my.doctorshield.com/terms-of-use" target="_blank" style="color:#132766; text-decoration:none;">Terms of Use</a>
               </p>
               <!-- OPTIONAL: permission reminder, e.g.
               <p style="margin:12px 0 0 0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:12px; line-height:19px; color:#64748B;">…</p> -->

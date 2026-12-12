@@ -9,6 +9,7 @@
   <meta name="color-scheme" content="light">
   <link rel="icon" href="assets/images/doctorshield-logo.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Kanit-Medium-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/gift-box/gb-lid.webp" as="image">
   <link rel="preload" href="assets/gift-box/gb-bow.webp" as="image">
   <link rel="preload" href="assets/gift-box/gb-base.webp" as="image">
@@ -18,6 +19,14 @@
       font-family: "Inter";
       src: url("assets/fonts/InterVariable-latin.woff2") format("woff2");
       font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-Medium-latin.woff2") format("woff2");
+      font-weight: 500;
       font-style: normal;
       font-display: swap;
     }
@@ -32,6 +41,7 @@
       --gold: #D7B57A;
       --gold-soft: #EED9A8;
       --font: "Inter", Arial, Helvetica, sans-serif;
+      --font-head: "Kanit", "Inter", Arial, Helvetica, sans-serif;
       --ease-out: cubic-bezier(.22, 1, .36, 1);
       --ease-soft: cubic-bezier(.2, 0, 0, 1);
       --pad-x: clamp(20px, 4.5vw, 72px);
@@ -107,8 +117,9 @@
     }
     .intro h1 {
       margin: 0; color: var(--navy);
+      font-family: var(--font-head);
       font-size: clamp(2rem, 1.1rem + 3.1vw, 3.75rem);
-      line-height: 1.08; font-weight: 700; letter-spacing: -0.028em;
+      line-height: 1.1; font-weight: 500; letter-spacing: -0.01em;
     }
     .intro .sub {
       margin: clamp(10px, 1.6vh, 18px) 0 0;
@@ -143,6 +154,7 @@
       cursor: pointer; -webkit-tap-highlight-color: transparent;
       border-radius: 28px;
     }
+    @media (max-width: 600px) { .gift { width: calc(min(100cqw, calc((100cqh - 52px) * 1.12), 680px) * .95); } }
     .gift:focus-visible { outline: 3px solid var(--navy); outline-offset: 6px; }
     .gift[aria-disabled="true"] { cursor: default; }
     .gift-art, .gift-art .l, .gift-float, .gift-hover, .gift-press, .gift-shadow { position: absolute; inset: 0; display: block; }
@@ -292,13 +304,13 @@
     .reveal-copy { max-width: 34rem; text-align: center; }
     .reveal h2 {
       margin: 0; color: var(--navy);
-      font-size: clamp(1.8rem, 1.05rem + 3.4vw, 3.9rem); line-height: 1.04; font-weight: 700; letter-spacing: -0.03em;
+      font-family: var(--font-head); font-size: clamp(1.8rem, 1.05rem + 3.4vw, 3.9rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em;
     }
     .reveal h2:focus { outline: none; }
     .bar { width: 40px; height: 3px; background: var(--teal); margin: clamp(16px, 2.6vh, 26px) auto 0; }
     .knowledge {
       margin: clamp(12px, 2vh, 18px) 0 0;
-      font-size: clamp(1.2rem, .95rem + 1vw, 1.85rem); line-height: 1.25; font-weight: 600; letter-spacing: -0.018em; color: var(--navy);
+      font-family: var(--font-head); font-size: clamp(1.2rem, .95rem + 1vw, 1.85rem); line-height: 1.28; font-weight: 500; letter-spacing: -0.005em; color: var(--navy);
     }
     .knowledge span { display: block; }
     .knowledge .teal { color: var(--teal-text); }
@@ -307,12 +319,12 @@
     .cta {
       display: inline-flex; align-items: center; justify-content: center; gap: 10px;
       min-height: 52px; padding: 0 26px; width: min(100%, 340px);
-      border-radius: 6px; background: var(--teal); color: var(--navy);
+      border-radius: 6px; background: #06808D; color: #FFFFFF;
       font-size: 1.02rem; font-weight: 600; letter-spacing: .005em; text-decoration: none;
       transition-property: background-color, transform; transition-duration: .15s; transition-timing-function: ease-out;
     }
     .cta svg { width: 18px; height: 18px; flex: none; }
-    .cta:hover { background: #0BB4C5; }
+    .cta:hover { background: #05707B; }
     .cta:active { transform: scale(.96); }
     .cta:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
     .replay {

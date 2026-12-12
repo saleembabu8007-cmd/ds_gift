@@ -1,3 +1,5 @@
+Kanit-Medium-latin.woff2 — Kanit (Copyright 2020 The Kanit Project Authors), SIL Open Font License 1.1.
+
 InterVariable-latin.woff2 is a Latin subset (weights 400–700) of the Inter typeface.
 
 Inter — Copyright (c) 2016 The Inter Project Authors (https://github.com/rsms/inter)
