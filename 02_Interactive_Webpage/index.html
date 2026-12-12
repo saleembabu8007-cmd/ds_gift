@@ -134,7 +134,9 @@
     .hint {
       margin: 0; min-height: 44px;
       display: inline-flex; align-items: center; gap: 12px;
-      font-size: .98rem; font-weight: 500; color: var(--slate-soft);
+      font-size: 1rem; font-weight: 600; color: var(--navy);
+      padding: 0 18px 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.62); box-shadow: 0 0 0 1px rgba(19,39,102,.07), 0 6px 18px -10px rgba(19,39,102,.35);
     }
     .hint .dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex: none; }
     .hint .dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--teal); opacity: 0; }
@@ -178,8 +180,13 @@
     [data-state="intro"] .gift:active .gift-hover { transform: scale(.975); transition-duration: .12s; }
     .gift-shadow-idle::before { /* soft contact shadow that grounds the box on the light page */
       content: ""; position: absolute; left: 14%; right: 4%; top: 80%; height: 20%;
-      background: radial-gradient(closest-side, rgba(19,39,102,.26), rgba(19,39,102,.08) 55%, rgba(19,39,102,0));
+      background: radial-gradient(closest-side, rgba(19,39,102,.3), rgba(19,39,102,.1) 55%, rgba(19,39,102,0));
     }
+    .gift-shadow-idle::after { /* tight occlusion right under the base */
+      content: ""; position: absolute; left: 22%; right: 10%; top: 87%; height: 8%;
+      background: radial-gradient(closest-side, rgba(10,28,58,.3), rgba(10,28,58,0));
+    }
+    .rib-clip { clip-path: polygon(0 39.9%, 54.8% 66%, 100% 33.2%, 100% 100%, 0 100%); }
 
     /* satin sheen that travels across the bow (masked to the bow's own shape) */
     .bow-sheen {
@@ -211,7 +218,7 @@
       -webkit-mask: radial-gradient(60% 100% at 50% 100%, #000 15%, transparent 75%), linear-gradient(90deg, transparent 8%, #000 40%, #000 60%, transparent 92%);
       -webkit-mask-composite: source-in; mask-composite: intersect;
       mask: radial-gradient(60% 100% at 50% 100%, #000 15%, transparent 75%), linear-gradient(90deg, transparent 8%, #000 40%, #000 60%, transparent 92%);
-      opacity: 0; pointer-events: none;
+      opacity: 0; pointer-events: none; filter: blur(1.5px);
     }
     .particles { position: absolute; inset: 0; pointer-events: none; }
     .particles i { position: absolute; left: 50%; top: 30%; display: block; border-radius: 50%; will-change: transform, opacity; }
@@ -462,8 +469,7 @@
                     <span class="l glow-in" id="glow-in"></span>
                     <img class="l" id="lid-shadow" src="assets/gift-box/gb-lid-shadow.webp" alt="">
                     <img class="l" id="lid" src="assets/gift-box/gb-lid.webp" alt="">
-                    <img class="l" id="rib-l" src="assets/gift-box/gb-ribbon-left.webp" alt="">
-                    <img class="l" id="rib-r" src="assets/gift-box/gb-ribbon-right.webp" alt="">
+                    <span class="l rib-clip"><img class="l" id="rib-l" src="assets/gift-box/gb-ribbon-left.webp" alt=""><img class="l" id="rib-r" src="assets/gift-box/gb-ribbon-right.webp" alt=""></span>
                     <span class="l" id="bow"><img class="l" src="assets/gift-box/gb-bow.webp" alt=""><span class="l bow-sheen" id="bow-sheen"></span></span>
                   </span>
                 </span>
@@ -571,6 +577,7 @@
       const src = SND.ctx.createBufferSource(), g = SND.ctx.createGain(); g.gain.value = vol;
       src.buffer = SND.bufs[name]; if (SLOW > 1) src.playbackRate.value = 1 / Math.min(SLOW, 2);
       src.connect(g); g.connect(SND.gain); src.start(SND.ctx.currentTime + 0.02 + (ms * SLOW) / 1000);
+      (SND.live = SND.live || []).push(src); src.onended = () => { SND.live = SND.live.filter((x) => x !== src); };
     }
     soundBtn.addEventListener('click', () => {
       SND.on = !SND.on; localStorage.setItem('ds-sound', SND.on ? 'on' : 'off'); paintSound(); unlock();
@@ -634,47 +641,47 @@
       A($('.intro .sub'), [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-12px)', filter: 'blur(4px)' }], { duration: 460, delay: 220, easing: EASE.out });
       A($('#gift-hint'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' });
 
-      // 2 · the knot tightens, the bow is drawn up (satin stretches), then floats free; the bands peel downward off the sides
-      cue('ribbon', 190, .8);
-      A($('#bow'), [
-        { transform: 'perspective(900px) translate(0,0) rotateX(0) rotate(0) scale(1,1)', opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' },
-        { transform: 'perspective(900px) translate(0,.8%) rotateX(0) rotate(.6deg) scale(1.01,.975)', opacity: 1, offset: .16, easing: 'cubic-bezier(.2,.7,.2,1)' },
-        { transform: 'perspective(900px) translate(-.5%,-8%) rotateX(6deg) rotate(-2.5deg) scale(.965,1.06)', opacity: 1, offset: .42, easing: 'cubic-bezier(.45,0,.75,.45)' },
-        { transform: 'perspective(900px) translate(10%,-30%) rotateX(22deg) rotate(7deg) scale(.95,.98)', opacity: .85, offset: .7, easing: 'cubic-bezier(.3,0,.6,1)' },
-        { transform: 'perspective(900px) translate(24%,-62%) rotateX(38deg) rotate(15deg) scale(.86)', opacity: 0 }
-      ], { duration: 1150, delay: 170 });
-      A($('#bow-sheen'), [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 650, delay: 330, easing: 'ease-in-out' });
-      const peel = (dir) => [
-        { clipPath: 'inset(42% 0 0 0)', transform: 'translate(0,0) skewY(0)', opacity: 1, easing: 'cubic-bezier(.4,0,.7,.4)' },
-        { clipPath: 'inset(42% 0 0 0)', transform: 'translate(0,.5%) skewY(0)', opacity: 1, offset: .18, easing: 'cubic-bezier(.4,0,.6,1)' },
-        { clipPath: 'inset(70% 0 0 0)', transform: `translate(${dir * 1.2}%,4.5%) skewY(${dir * -1.2}deg)`, opacity: .95, offset: .62, easing: 'cubic-bezier(.3,0,.5,1)' },
-        { clipPath: 'inset(97% 0 0 0)', transform: `translate(${dir * 2.4}%,8%) skewY(${dir * -2}deg)`, opacity: 0 }
+      // 2 · the bow slackens from its knot, the ribbon is drawn up and away, and the side bands slide up the box with it
+      cue('ribbon', 100, .75);
+      const bowEl = $('#bow'); bowEl.style.transformOrigin = '50% 24%';
+      A(bowEl, [
+        { transform: 'perspective(900px) translate(0,0) rotateX(0deg) rotate(0deg) scale(1,1)', opacity: 1, easing: 'cubic-bezier(.3,0,.4,1)' },
+        { transform: 'perspective(900px) translate(0,.4%) rotateX(0deg) rotate(-.8deg) scale(.9,1.03)', opacity: 1, offset: .26, easing: 'cubic-bezier(.4,0,.2,1)' },
+        { transform: 'perspective(900px) translate(0,-9%) rotateX(10deg) rotate(1.5deg) scale(.86,1.06)', opacity: 1, offset: .55, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { transform: 'perspective(900px) translate(9%,-30%) rotateX(24deg) rotate(8deg) scale(.8,.9)', opacity: .8, offset: .8, easing: 'cubic-bezier(.3,0,.5,1)' },
+        { transform: 'perspective(900px) translate(18%,-48%) rotateX(34deg) rotate(13deg) scale(.72,.8)', opacity: 0 }
+      ], { duration: 1150, delay: 100 });
+      A($('#bow-sheen'), [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 600, delay: 380, easing: 'ease-in-out' });
+      const slideUp = [
+        { transform: 'translateY(0)', opacity: 1, easing: 'cubic-bezier(.5,0,.35,1)' },
+        { transform: 'translateY(-27%)', opacity: 1, offset: .86 },
+        { transform: 'translateY(-31%)', opacity: 0 }
       ];
-      A($('#rib-l'), peel(-1), { duration: 820, delay: 380 });
-      A($('#rib-r'), peel(1), { duration: 820, delay: 430 });
+      A($('#rib-l'), slideUp, { duration: 660, delay: 400 });
+      A($('#rib-r'), slideUp, { duration: 660, delay: 420 });
 
-      // 3 · the lid: a small catch, a lift that hangs for a beat, then a glide away on an arc
-      cue('lid', 930, .9);
-      A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 360, delay: 1000, easing: 'ease-out' });
+      // 3 · the lid: a small press, a lift that carries its weight, a beat of hang, then it is set aside
+      cue('lid', 950, .85);
+      A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 1060, easing: 'ease-out' });
       A($('#lid'), [
-        { transform: 'perspective(1100px) translate(0,0) rotateX(0) rotate(0)', opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' },
-        { transform: 'perspective(1100px) translate(0,.4%) rotateX(0) rotate(0)', opacity: 1, offset: .07, easing: 'cubic-bezier(.16,.9,.3,1)' },
-        { transform: 'perspective(1100px) translate(-.8%,-17%) rotateX(9deg) rotate(-3.6deg)', opacity: 1, offset: .4, easing: 'cubic-bezier(.4,0,.6,1)' },
-        { transform: 'perspective(1100px) translate(-.4%,-19%) rotateX(11deg) rotate(-2.4deg)', opacity: 1, offset: .5, easing: 'cubic-bezier(.5,0,.75,.4)' },
-        { transform: 'perspective(1100px) translate(22%,-36%) rotateX(18deg) rotate(6deg)', opacity: .9, offset: .72, easing: 'cubic-bezier(.3,0,.6,1)' },
-        { transform: 'perspective(1100px) translate(40%,-52%) rotateX(26deg) rotate(13deg)', opacity: 0 }
-      ], { duration: 1400, delay: 930 });
+        { transform: 'perspective(1100px) translate(0,0) rotateX(0deg) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { transform: 'perspective(1100px) translate(0,.5%) rotateX(0deg) rotate(0deg)', opacity: 1, offset: .08, easing: 'cubic-bezier(.45,0,.25,1)' },
+        { transform: 'perspective(1100px) translate(-.6%,-15%) rotateX(8deg) rotate(-3.2deg)', opacity: 1, offset: .42, easing: 'cubic-bezier(.3,0,.5,1)' },
+        { transform: 'perspective(1100px) translate(-.3%,-17%) rotateX(9deg) rotate(-2deg)', opacity: 1, offset: .54, easing: 'cubic-bezier(.55,0,.7,.4)' },
+        { transform: 'perspective(1100px) translate(20%,-33%) rotateX(17deg) rotate(6deg)', opacity: .9, offset: .78, easing: 'cubic-bezier(.3,0,.6,1)' },
+        { transform: 'perspective(1100px) translate(38%,-50%) rotateX(24deg) rotate(12deg)', opacity: 0 }
+      ], { duration: 1300, delay: 950 });
 
       // 4 · warm light opens from inside; a few champagne-gold and teal motes drift up
       A($('#glow-in'), [{ opacity: 0 }, { opacity: .55, offset: .4 }, { opacity: 1 }], { duration: 900, delay: 1150, easing: 'ease-out' });
       A($('#bloom'), [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.45)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 1200, delay: 1200, easing: EASE.out });
       A($('#rays'), [
         { opacity: 0, transform: 'translateX(-50%) scaleY(.4) rotate(-2deg)' },
-        { opacity: .75, transform: 'translateX(-50%) scaleY(1) rotate(0deg)', offset: .42 },
+        { opacity: .45, transform: 'translateX(-50%) scaleY(1) rotate(0deg)', offset: .42 },
         { opacity: 0, transform: 'translateX(-50%) scaleY(1.08) rotate(1.5deg)' }
       ], { duration: 2300, delay: 1220, easing: 'ease-out' });
       A($('#bg-warm'), [{ opacity: 0 }, { opacity: .75, offset: .4 }, { opacity: .32 }], { duration: 2900, delay: 1180, easing: 'ease-out' });
-      later(() => particles(), 1620);
+      later(() => particles(), 1450);
 
       // 5 · the e-book rises out of the box
       const fw = s.width, fh = s.height, fcx = s.left + fw / 2, fcy = s.top + fh / 2;
@@ -690,20 +697,25 @@
       const riseFrom = `translate(${x0}px, ${y0}px) scale(${(s1 * .94).toFixed(4)}) perspective(1600px) rotateX(22deg) rotateY(-22deg)`;
       const riseTo = `translate(${x0}px, ${y1}px) scale(${s1.toFixed(4)}) perspective(1600px) rotateX(7deg) rotateY(-12deg)`;
       const rest = 'translate(0px, 0px) scale(1) perspective(1600px) rotateX(0deg) rotateY(-16deg)';
-      A(book, [{ opacity: 1, transform: riseFrom }, { opacity: 1, transform: riseTo }], { duration: 1250, delay: 1720, easing: 'cubic-bezier(.16,1,.3,1)' });
-      cue('reveal', 1690, .85);
+      const BT = 1450, BD = 2300;
+      const mid = `translate(${(x0 * .5).toFixed(1)}px, ${(y1 * .5).toFixed(1)}px) scale(${(s1 + (1 - s1) * .5).toFixed(4)}) perspective(1600px) rotateX(3deg) rotateY(-14deg)`;
+      A(book, [
+        { opacity: 1, transform: riseFrom },
+        { opacity: 1, transform: riseTo, offset: .4 },
+        { opacity: 1, transform: mid, offset: .7 },
+        { opacity: 1, transform: rest }
+      ], { duration: BD, delay: BT, easing: 'cubic-bezier(.45,0,.2,1)' });
+      cue('reveal', 2050, .8);
 
-      // 6 · the book glides into its place while the box quietly steps back
-      // (scheduled now with delays; 'forwards' fill so they do not override earlier phases before they start)
-      const T6 = 2900;
-      A(book, [{ opacity: 1, transform: riseTo }, { opacity: 1, transform: rest }], { duration: 1200, delay: T6, easing: EASE.inOut, fill: 'forwards' });
-      A($('#book-sheen'), [{ backgroundPosition: '-150% 0' }, { backgroundPosition: '250% 0' }], { duration: 1100, delay: T6 + 520, easing: 'ease-in-out' });
-      cue('settle', T6 + 720, .8);
-      A(clip, [{ clipPath: poly(clipV) }, { clipPath: poly(clipOpen) }], { duration: 520, delay: T6, easing: 'ease-in', fill: 'forwards' });
-      A(art, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(5%) scale(.95)' }], { duration: 600, delay: T6, easing: EASE.out, fill: 'forwards' });
-      revealCopy(T6 + 640);
+      // 6 · as the book clears the rim the box quietly recedes and the words arrive
+      const T6 = 2600;
+      A(clip, [{ clipPath: poly(clipV) }, { clipPath: poly(clipOpen) }], { duration: 500, delay: 2350, easing: 'ease-in', fill: 'forwards' });
+      A(art, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(4%) scale(.94)' }], { duration: 850, delay: 2400, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      A($('#book-sheen'), [{ backgroundPosition: '-150% 0' }, { backgroundPosition: '250% 0' }], { duration: 1000, delay: 3250, easing: 'ease-in-out' });
+      cue('settle', 3450, .75);
+      revealCopy(3050);
       later(() => setState('revealing'), T6);
-      later(finish, T6 + 1250);
+      later(finish, BT + BD + 60);
     }
 
     function revealCopy(delay) {
@@ -718,7 +730,7 @@
     // ?debug=1 → window.__ds.scrub(ms) freezes the opening at a moment (after starting it)
     if (new URLSearchParams(location.search).get('debug')) {
       window.__ds = {
-        scrub(t) { frozen = true; running.forEach((x) => { x.pause(); x.currentTime = t * SLOW; }); stage.dataset.state = t >= 2900 ? 'revealing' : 'opening'; },
+        scrub(t) { frozen = true; running.forEach((x) => { x.pause(); x.currentTime = t * SLOW; }); stage.dataset.state = t >= 2600 ? 'revealing' : 'opening'; },
         open: () => open(),
       };
     }
@@ -789,6 +801,7 @@
     function replay() {
       if (state !== 'revealed') return;
       if (location.hash === '#ebook') history.replaceState(null, '', location.pathname + location.search);
+      (SND.live || []).forEach((x) => { try { x.stop(); } catch (e) {} }); SND.live = [];
       running.forEach((x) => x.cancel());
       running = [];
       $('#particles').replaceChildren();

@@ -40,14 +40,18 @@ const bell = (x, t0, f, amp, decay) => { // soft inharmonic bell partials
 { const x = buf(0.32); for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = Math.sin(2 * Math.PI * (150 - 60 * t) * t) * env(t, 0.003, 0.05) * 0.9 + rnd() * env(t, 0.001, 0.008) * 0.25; }
   writeWav('tap.wav', fadeOut(normalise(lowpass(x, 2600), 0.55))); }
 
-// 2 · ribbon — satin slide: band-passed noise swell with fine grain flutter
-{ const x = buf(1.0); for (let i = 0; i < x.length; i++) { const t = i / SR; const sw = Math.sin(Math.PI * Math.min(1, t / 0.85)) ** 1.6; const flutter = 0.75 + 0.25 * Math.sin(2 * Math.PI * 23 * t + Math.sin(2 * Math.PI * 3 * t)); x[i] = rnd() * sw * flutter; }
-  writeWav('ribbon.wav', fadeOut(normalise(highpass(bandSweep(x, 1600, 4200), 700), 0.32), 120)); }
+// 2 · ribbon — a soft loosening rustle at the knot, then a longer satin slide as it is drawn away
+{ const x = buf(1.15);
+  const swish = (t0, len, amp) => { for (let i = Math.round(t0 * SR); i < Math.min(x.length, Math.round((t0 + len) * SR)); i++) { const t = i / SR - t0, p = t / len; const e = Math.sin(Math.PI * p) ** 1.8; const grain = 0.7 + 0.3 * Math.sin(2 * Math.PI * (18 + 10 * p) * t); x[i] += rnd() * e * grain * amp; } };
+  swish(0.0, 0.32, 0.55); swish(0.28, 0.78, 1.0);
+  writeWav("ribbon.wav", fadeOut(normalise(highpass(bandSweep(x, 1900, 3600), 900), 0.26), 140)); }
 
-// 3 · lid — airy cinematic whoosh rising then settling
-{ const x = buf(1.25); for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = rnd() * Math.pow(Math.sin(Math.PI * Math.min(1, t / 1.15)), 2.2); }
-  let y = bandSweep(x, 260, 1500); const sub = buf(1.25); for (let i = 0; i < sub.length; i++) { const t = i / SR; sub[i] = Math.sin(2 * Math.PI * (70 + 25 * t) * t) * env(t, 0.25, 0.35) * 0.35; }
-  y = y.map((v, i) => v + sub[i]); writeWav('lid.wav', fadeOut(normalise(reverb(lowpass(y, 3200), 0.6, 0.2), 0.42), 160)); }
+// 3 · lid — muted cardboard release, then an airy whoosh as it lifts and is set aside
+{ const x = buf(1.35);
+  for (let i = 0; i < x.length; i++) { const t = i / SR; x[i] = Math.sin(2 * Math.PI * (110 - 40 * t) * t) * env(t, 0.004, 0.06) * 0.7 + rnd() * env(t, 0.002, 0.03) * 0.18; }
+  const w = buf(1.35); for (let i = 0; i < w.length; i++) { const t = i / SR - 0.08; w[i] = t < 0 ? 0 : rnd() * Math.pow(Math.sin(Math.PI * Math.min(1, t / 1.15)), 2.4); }
+  const ww = bandSweep(w, 300, 1300); const y = x.map((v, i) => lowpass([v], 1)[0] * 0 + v + ww[i] * 0.55);
+  writeWav("lid.wav", fadeOut(normalise(reverb(lowpass(y, 2800), 0.6, 0.18), 0.36), 180)); }
 
 // 4 · reveal — gentle shimmering chime (E major add9 arpeggio)
 { const x = buf(2.2); [[0, 1318.5, .5], [0.09, 1661.2, .42], [0.18, 1975.5, .36], [0.3, 2489.0, .26], [0.05, 659.3, .3]].forEach(([t0, f, a]) => bell(x, t0, f, a, 0.9));
