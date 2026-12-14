@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>A little something for you, Doctor | DoctorShield</title>
+  <meta name="description" content="A year-end gift from DoctorShield: Beyond Medical Indemnity, a curated e-book of our 2026 articles for healthcare professionals in Malaysia.">
+  <meta name="theme-color" content="#E4F4F6">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/images/doctorshield-logo.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/InterVariable-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/Kanit-Medium-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/gift-box/gb-lid.webp" as="image">
+  <link rel="preload" href="assets/gift-box/gb-bow.webp" as="image">
+  <link rel="preload" href="assets/gift-box/gb-base.webp" as="image">
+
+  <style>
+    @font-face {
+      font-family: "Inter";
+      src: url("assets/fonts/InterVariable-latin.woff2") format("woff2");
+      font-weight: 400 700;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Kanit";
+      src: url("assets/fonts/Kanit-Medium-latin.woff2") format("woff2");
+      font-weight: 500;
+      font-style: normal;
+      font-display: swap;
+    }
+
+    :root {
+      --teal: #08A5B5;
+      --teal-text: #0794A3;      /* teal for large text on light teal: 3.3:1 */
+      --navy: #132766;
+      --slate: #334155;
+      --slate-soft: #475569;
+      --mist: #EAF6F8;
+      --gold: #D7B57A;
+      --gold-soft: #EED9A8;
+      --font: "Inter", Arial, Helvetica, sans-serif;
+      --font-head: "Kanit", "Inter", Arial, Helvetica, sans-serif;
+      --ease-out: cubic-bezier(.22, 1, .36, 1);
+      --ease-soft: cubic-bezier(.2, 0, 0, 1);
+      --pad-x: clamp(20px, 4.5vw, 72px);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; }
+    body {
+      font-family: var(--font);
+      color: var(--slate);
+      background: #F2FAFB;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow: hidden;
+    }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; color: inherit; }
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden;
+      clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    /* ---------- skip link ---------- */
+    .skip {
+      position: fixed; z-index: 20; top: 12px; left: 12px;
+      padding: 12px 16px; border-radius: 6px;
+      background: var(--navy); color: #fff; font-weight: 600; font-size: .95rem; text-decoration: none;
+      transform: translateY(-160%);
+      transition: transform .2s var(--ease-out);
+    }
+    .skip:focus-visible { transform: none; outline: 3px solid var(--teal); outline-offset: 2px; }
+
+    /* ---------- background ---------- */
+    .bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none;
+      background:
+        radial-gradient(60% 50% at 50% 50%, rgba(255,255,255,.9) 0%, rgba(255,255,255,0) 70%),
+        linear-gradient(180deg, #D8EFF2 0%, #E7F5F7 38%, #F4FBFB 74%, #FBFEFE 100%);
+    }
+    .bg svg { position: absolute; display: block; }
+    .wave-l { left: -6vw; bottom: -4vh; width: max(78vw, 560px); height: auto; }
+    .wave-r { right: -4vw; top: 8vh; height: min(92vh, 980px); width: auto; }
+    @media (orientation: portrait) { .wave-l { bottom: -16vh; width: max(120vw, 560px); left: -30vw; } }
+    .bg-warm {
+      position: absolute; inset: 0; opacity: 0;
+      background: radial-gradient(42vmax 34vmax at var(--gx, 50%) var(--gy, 58%), rgba(255,240,208,.95), rgba(255,236,200,.35) 45%, rgba(255,236,200,0) 72%);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .wave-l g, .wave-r g { animation: drift 22s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 0% 100%; }
+      .wave-r g { animation-duration: 27s; transform-origin: 100% 50%; }
+      [data-state="revealed"] .wave-l g, [data-state="revealed"] .wave-r g { animation-play-state: paused; }
+    }
+    @keyframes drift { from { transform: translate3d(0,0,0) rotate(0deg); } to { transform: translate3d(1.4%, -1.2%, 0) rotate(.8deg); } }
+
+    /* ---------- stage ---------- */
+    .stage {
+      position: relative; z-index: 1;
+      height: 100vh; height: 100dvh;
+      overflow-x: hidden; overflow-y: auto;
+      display: grid; grid-template-rows: auto minmax(0, 1fr);
+      padding: max(env(safe-area-inset-top), clamp(18px, 4vh, 44px)) var(--pad-x) max(env(safe-area-inset-bottom), clamp(16px, 3.2vh, 36px));
+    }
+    .brand { display: flex; justify-content: center; }
+    .brand img { height: clamp(30px, 4.6vh, 46px); width: auto; }
+
+    .scene { display: grid; min-height: 0; }
+    .scene > * { grid-area: 1 / 1; min-height: 0; }
+
+    /* ---------- intro ---------- */
+    .intro {
+      display: flex; flex-direction: column; align-items: center;
+      padding-top: clamp(14px, 3.6vh, 44px);
+      text-align: center;
+    }
+    .intro h1 {
+      margin: 0; color: var(--navy);
+      font-family: var(--font-head);
+      font-size: clamp(2rem, 1.1rem + 3.1vw, 3.75rem);
+      line-height: 1.1; font-weight: 500; letter-spacing: -0.01em;
+    }
+    .intro .sub {
+      margin: clamp(10px, 1.6vh, 18px) 0 0;
+      font-size: clamp(1rem, .92rem + .38vw, 1.25rem); line-height: 1.55; color: #2E4466;
+    }
+    .gift-zone {
+      flex: 1 1 auto; width: 100%; min-height: 260px;
+      container-type: size;
+      display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center;
+      margin-top: clamp(4px, 1vh, 12px);
+    }
+    .hint {
+      margin: 0; min-height: 44px;
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 1rem; font-weight: 600; color: var(--navy);
+      padding: 0 18px 0 14px; border-radius: 999px;
+      background: rgba(255,255,255,.62); box-shadow: 0 0 0 1px rgba(19,39,102,.07), 0 6px 18px -10px rgba(19,39,102,.35);
+    }
+    .hint .dot { position: relative; width: 10px; height: 10px; border-radius: 50%; background: var(--teal); flex: none; }
+    .hint .dot::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; border: 1.5px solid var(--teal); opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      .hint .dot::after { animation: ring 2.6s var(--ease-out) infinite; }
+    }
+    @keyframes ring { 0% { transform: scale(.4); opacity: .7; } 70%, 100% { transform: scale(1.5); opacity: 0; } }
+    .hint .t-click, .hint .t-key { display: none; }
+    @media (hover: hover) and (pointer: fine) { .hint .t-tap { display: none; } .hint .t-click { display: inline; } }
+    .gift:focus-visible ~ .hint .t-tap, .gift:focus-visible ~ .hint .t-click { display: none; }
+    .gift:focus-visible ~ .hint .t-key { display: inline; }
+
+    /* ---------- gift ---------- */
+    .gift {
+      position: relative; display: block; padding: 0; margin: 0; border: 0; background: none;
+      width: min(100cqw, calc((100cqh - 52px) * 1.12), 680px); aspect-ratio: 920 / 800;
+      cursor: pointer; -webkit-tap-highlight-color: transparent;
+      border-radius: 28px;
+    }
+    @media (max-width: 600px) { .gift { width: calc(min(100cqw, calc((100cqh - 52px) * 1.12), 680px) * .95); } }
+    .gift:focus-visible { outline: 3px solid var(--navy); outline-offset: 6px; }
+    .gift[aria-disabled="true"] { cursor: default; }
+    .gift-art, .gift-art .l, .gift-float, .gift-hover, .gift-press, .gift-shadow { position: absolute; inset: 0; display: block; }
+    .gift-art .l { width: 100%; height: 100%; }
+    .gift-art img.l { object-fit: contain; user-select: none; -webkit-user-drag: none; }
+    .gift-press { transform-origin: 55% 92%; }
+    .gift-hover, .gift-shadow { transition-property: transform, opacity; transition-duration: .5s; transition-timing-function: var(--ease-out); }
+    .gift-shadow { transform-origin: 55% 92%; }
+    @media (hover: hover) and (pointer: fine) {
+      [data-state="intro"] .gift:hover .gift-hover { transform: translateY(-1.8%) rotate(-.7deg); }
+      [data-state="intro"] .gift:hover .gift-shadow { transform: scale(.95); opacity: .78; }
+      [data-state="intro"] .gift:hover .bow-sheen { background-position: 260% 0; transition-duration: 1.2s; }
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-state="intro"] .gift-float { animation: float 5.6s ease-in-out infinite; }
+      [data-state="intro"] .gift-shadow-idle { animation: floatShadow 5.6s ease-in-out infinite; }
+    }
+    @keyframes float { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-1.5%) rotate(-.35deg); } }
+    @keyframes floatShadow { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.955); opacity: .8; } }
+    .gift-shadow-idle { position: absolute; inset: 0; transform-origin: 55% 92%; }
+    [data-state="intro"] .gift:active .gift-hover { transform: scale(.975); transition-duration: .12s; }
+    .gift-shadow-idle::before { /* soft contact shadow that grounds the box on the light page */
+      content: ""; position: absolute; left: 14%; right: 4%; top: 80%; height: 20%;
+      background: radial-gradient(closest-side, rgba(19,39,102,.3), rgba(19,39,102,.1) 55%, rgba(19,39,102,0));
+    }
+    .gift-shadow-idle::after { /* tight occlusion right under the base */
+      content: ""; position: absolute; left: 22%; right: 10%; top: 87%; height: 8%;
+      background: radial-gradient(closest-side, rgba(10,28,58,.3), rgba(10,28,58,0));
+    }
+    .rib-clip { clip-path: polygon(0 39.9%, 54.8% 66%, 100% 33.2%, 100% 100%, 0 100%); }
+
+    /* satin sheen that travels across the bow (masked to the bow's own shape) */
+    .bow-sheen {
+      -webkit-mask: url("assets/gift-box/gb-bow.webp") center / 100% 100% no-repeat;
+              mask: url("assets/gift-box/gb-bow.webp") center / 100% 100% no-repeat;
+      background: linear-gradient(105deg, rgba(255,255,255,0) 40%, rgba(255,250,235,.55) 50%, rgba(255,255,255,0) 60%) -160% 0 / 60% 100% no-repeat;
+      mix-blend-mode: soft-light;
+      transition: background-position 0s;
+    }
+
+    /* light from inside the box: clipped to the rim opening */
+    .glow-in {
+      clip-path: polygon(9.565% 31.5%, 46.304% 8.25%, 89.891% 26.875%, 55.217% 52.75%);
+      background: radial-gradient(55% 75% at 52% 82%, rgba(255,248,228,1) 0%, rgba(255,228,168,.85) 34%, rgba(255,214,150,.25) 62%, rgba(255,214,150,0) 80%);
+      opacity: 0;
+    }
+    .bloom {
+      left: 50% !important; top: 22% !important; right: auto !important; bottom: auto !important;
+      width: 130% !important; height: 120% !important;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(255,242,208,.9), rgba(255,233,186,.4) 42%, rgba(255,233,186,0) 72%);
+      opacity: 0; pointer-events: none;
+    }
+    .rays {
+      left: 50% !important; top: auto !important; bottom: 70% !important; right: auto !important;
+      width: 120% !important; height: 95% !important;
+      transform: translateX(-50%); transform-origin: 50% 100%;
+      background: repeating-conic-gradient(from -42deg at 50% 100%, rgba(255,236,190,0) 0deg 4deg, rgba(255,236,190,.55) 6deg, rgba(255,236,190,0) 9deg 13deg);
+      -webkit-mask: radial-gradient(60% 100% at 50% 100%, #000 15%, transparent 75%), linear-gradient(90deg, transparent 8%, #000 40%, #000 60%, transparent 92%);
+      -webkit-mask-composite: source-in; mask-composite: intersect;
+      mask: radial-gradient(60% 100% at 50% 100%, #000 15%, transparent 75%), linear-gradient(90deg, transparent 8%, #000 40%, #000 60%, transparent 92%);
+      opacity: 0; pointer-events: none; filter: blur(1.5px);
+    }
+    .particles { position: absolute; inset: 0; pointer-events: none; }
+    .particles i { position: absolute; left: 50%; top: 30%; display: block; border-radius: 50%; will-change: transform, opacity; }
+    .particles i.bokeh { filter: blur(3px); }
+    .particles i.star { border-radius: 1px; box-shadow: 0 0 6px rgba(255,236,190,.9); }
+
+    .motes { position: absolute; inset: -10% -14%; pointer-events: none; }
+    .motes i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); opacity: 0; }
+    @media (prefers-reduced-motion: no-preference) {
+      [data-state="intro"] .motes i { animation: mote 9s ease-in-out infinite; }
+    }
+    @keyframes mote { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .75; } 75% { opacity: .55; } 100% { transform: translateY(-46px); opacity: 0; } }
+
+    /* ---------- book (shared by the rise, the flight and the final slot) ---------- */
+    .book-layer { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+    .book-clip { position: absolute; inset: 0; }
+    .book { position: absolute; opacity: 0; transform-style: preserve-3d; container-type: inline-size; transform-origin: 50% 50%; }
+    .book > * { position: absolute; }
+    .book-front {
+      inset: 0; border-radius: 2px 4px 4px 2px; overflow: hidden; background: #fff;
+      box-shadow: 0 1px 0 rgba(255,255,255,.6) inset, 0 22px 40px -22px rgba(19,39,102,.42), 0 6px 14px -8px rgba(19,39,102,.25);
+    }
+    .book-front img { width: 100%; height: 100%; object-fit: cover; }
+    .book-front::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(19,39,102,.16) 0, rgba(255,255,255,.55) 1.1%, rgba(19,39,102,.10) 2.6%, rgba(19,39,102,0) 5.5%),
+        linear-gradient(120deg, rgba(255,255,255,0) 30%, rgba(255,255,255,.22) 46%, rgba(255,255,255,0) 62%);
+    }
+    .book-pages {
+      top: 1.2%; bottom: 1.2%; left: 100%; width: 4.4cqw;
+      transform-origin: 0 50%; transform: rotateY(90deg);
+      background:
+        repeating-linear-gradient(90deg, rgba(120,110,95,.12) 0 1px, rgba(255,255,255,0) 1px 3px),
+        linear-gradient(90deg, #E6E0D2, #FBF8F1 40%, #EFEAE0);
+    }
+    .book-top {
+      left: 0; right: 1.5%; top: 0; height: 4.4cqw;
+      transform-origin: 50% 0; transform: rotateX(-90deg);
+      background:
+        repeating-linear-gradient(180deg, rgba(120,110,95,.10) 0 1px, rgba(255,255,255,0) 1px 3px),
+        linear-gradient(180deg, #F3EFE6, #FBF8F2);
+    }
+    .book-sheen { position: absolute; inset: 0; pointer-events: none; mix-blend-mode: soft-light;
+      background: linear-gradient(115deg, rgba(255,255,255,0) 38%, rgba(255,255,255,.75) 50%, rgba(255,255,255,0) 62%) -150% 0 / 70% 100% no-repeat; }
+    .book-back { inset: 0; transform: translateZ(-4.4cqw) rotateY(180deg); background: #E9EEF3; border-radius: 4px 2px 2px 4px; }
+
+    /* ---------- reveal ---------- */
+    .reveal {
+      visibility: hidden;
+      display: grid; align-content: center; align-content: safe center; justify-items: center;
+      gap: clamp(18px, 3vh, 34px);
+      padding-block: clamp(8px, 2vh, 24px);
+    }
+    [data-state="revealing"] .reveal, [data-state="revealed"] .reveal { visibility: visible; }
+    [data-state="revealing"] .intro, [data-state="revealed"] .intro { pointer-events: none; }
+    [data-state="revealed"] .intro { visibility: hidden; }
+    .r-item { opacity: 0; }
+
+    .book-slot { position: relative; height: clamp(190px, 36dvh, 430px); aspect-ratio: 1418 / 2000; }
+    .book-slot::before { /* warm halo carried over from the opening */
+      content: ""; position: absolute; left: 50%; top: 50%; width: 190%; height: 140%;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(closest-side, rgba(255,243,214,.85), rgba(255,243,214,.3) 50%, rgba(255,243,214,0) 75%);
+      opacity: 0; transition: opacity 1.2s var(--ease-out);
+    }
+    .book-slot::after { /* contact shadow */
+      content: ""; position: absolute; left: 4%; right: -4%; bottom: -5%; height: 8%;
+      background: radial-gradient(closest-side, rgba(19,39,102,.24), rgba(19,39,102,0));
+      opacity: 0; transition: opacity .6s var(--ease-out);
+    }
+    [data-state="revealed"] .book-slot::before, [data-state="revealed"] .book-slot::after,
+    [data-state="revealing"] .book-slot::before { opacity: 1; }
+    .book-slot .book { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 1;
+      transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(calc(-16deg + var(--ry, 0deg)));
+      transition: transform .6s var(--ease-out); }
+    /* sound toggle */
+    .sound { position: fixed; z-index: 15; top: max(env(safe-area-inset-top), clamp(14px, 3.4vh, 38px)); right: max(env(safe-area-inset-right), var(--pad-x));
+      width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
+      background: rgba(255,255,255,.55); color: var(--navy); box-shadow: 0 0 0 1px rgba(19,39,102,.08);
+      opacity: 0; transition: opacity .6s var(--ease-out), background-color .15s ease-out; }
+    .is-ready .sound { opacity: 1; }
+    .sound:hover { background: rgba(255,255,255,.9); }
+    .sound:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .sound svg { width: 20px; height: 20px; }
+    .sound .off, .sound[aria-pressed="false"] .on { display: none; }
+    .sound[aria-pressed="false"] .off { display: block; }
+    @media (max-width: 520px) { .sound { width: 40px; height: 40px; } }
+
+    .reveal-copy { max-width: 34rem; text-align: center; }
+    .reveal h2 {
+      margin: 0; color: var(--navy);
+      font-family: var(--font-head); font-size: clamp(1.8rem, 1.05rem + 3.4vw, 3.9rem); line-height: 1.08; font-weight: 500; letter-spacing: -0.01em;
+    }
+    .reveal h2:focus { outline: none; }
+    .bar { width: 40px; height: 3px; background: var(--teal); margin: clamp(16px, 2.6vh, 26px) auto 0; }
+    .knowledge {
+      margin: clamp(12px, 2vh, 18px) 0 0;
+      font-family: var(--font-head); font-size: clamp(1.2rem, .95rem + 1vw, 1.85rem); line-height: 1.28; font-weight: 500; letter-spacing: -0.005em; color: var(--navy);
+    }
+    .knowledge span { display: block; }
+    .knowledge .teal { color: var(--teal-text); }
+    .lede { margin: clamp(10px, 1.6vh, 16px) 0 0; font-size: clamp(1rem, .95rem + .2vw, 1.125rem); line-height: 1.6; color: var(--slate-soft); }
+    .actions { margin-top: clamp(18px, 3vh, 32px); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 26px; width: min(100%, 340px);
+      border-radius: 6px; background: #06808D; color: #FFFFFF;
+      font-size: 1.02rem; font-weight: 600; letter-spacing: .005em; text-decoration: none;
+      transition-property: background-color, transform; transition-duration: .15s; transition-timing-function: ease-out;
+    }
+    .cta svg { width: 18px; height: 18px; flex: none; }
+    .cta:hover { background: #05707B; }
+    .cta:active { transform: scale(.96); }
+    .cta:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    .replay {
+      display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
+      border: 0; background: none; cursor: pointer; border-radius: 6px;
+      font-size: .92rem; font-weight: 500; color: var(--slate-soft);
+      transition: color .15s ease-out;
+    }
+    .replay svg { width: 16px; height: 16px; }
+    .replay:hover { color: var(--navy); }
+    .replay:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+    .cta-note { margin: 4px 0 0; font-size: .88rem; color: var(--slate-soft); }
+
+    /* short or narrow portrait screens: tighter rhythm so everything stays on one screen */
+    @media (orientation: portrait) and (max-height: 720px), (max-width: 340px) {
+      .reveal { gap: 14px; }
+      .book-slot { height: clamp(150px, 33dvh, 300px); }
+      .bar { margin-top: 12px; }
+      .knowledge { margin-top: 10px; }
+      .actions { margin-top: 16px; }
+    }
+
+    /* desktop & landscape tablets: editorial split */
+    @media (min-width: 900px) and (orientation: landscape) {
+      .reveal {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center; justify-items: stretch;
+        column-gap: clamp(40px, 6vw, 120px);
+      }
+      .reveal-book { justify-self: end; margin-right: clamp(0px, 2vw, 40px); }
+      .book-slot { height: min(64dvh, 640px); }
+      .reveal-copy { justify-self: start; text-align: left; }
+      .bar { margin-left: 0; }
+      .actions { align-items: flex-start; }
+      .cta { width: auto; }
+      .replay { margin-left: -12px; }
+    }
+    /* short landscape phones */
+    @media (max-height: 520px) and (orientation: landscape) {
+      body { overflow: auto; }
+      .reveal { grid-template-columns: auto auto; justify-content: center; column-gap: 40px; }
+      .book-slot { height: 62dvh; }
+      .reveal-copy { text-align: left; }
+      .bar { margin-left: 0; }
+      .actions { align-items: flex-start; }
+    }
+
+    /* entrance (page load) — one orchestrated sequence */
+    @media (prefers-reduced-motion: no-preference) {
+      .js .brand, .js .intro h1, .js .intro .sub, .js .gift, .js .hint { opacity: 0; }
+      .is-ready .brand { animation: rise .6s var(--ease-out) both; }
+      .is-ready .intro h1 { animation: rise .7s var(--ease-out) .1s both; }
+      .is-ready .intro .sub { animation: rise .7s var(--ease-out) .2s both; }
+      .is-ready .gift { animation: giftIn 1.1s var(--ease-out) .3s both; }
+      .is-ready .hint { animation: rise .6s var(--ease-out) .95s both; }
+    }
+    @keyframes rise { from { opacity: 0; transform: translateY(12px); filter: blur(4px); } to { opacity: 1; transform: none; filter: blur(0); } }
+    @keyframes giftIn { from { opacity: 0; transform: translateY(28px) scale(.985); } to { opacity: 1; transform: none; } }
+    .js:not(.is-ready) .gift { opacity: 0; }
+  </style>
+  <noscript>
+    <style>
+      .intro { display: none !important; }
+      .reveal { visibility: visible !important; }
+      .r-item { opacity: 1 !important; }
+      .book-slot .book { opacity: 1 !important; }
+    </style>
+  </noscript>
+  <script>
+    document.documentElement.classList.add('js');
+    // safety net: never leave the page blank if the main script fails to start
+    setTimeout(function () { document.documentElement.classList.add('is-ready'); }, 6000);
+  </script>
+</head>
+
+<body>
+  <a class="skip" href="#reveal" id="skip">Skip to your e-book</a>
+
+  <div class="bg" aria-hidden="true">
+    <svg class="wave-l" viewBox="0 0 900 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wl-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08A5B5" stop-opacity=".2"/><stop offset=".7" stop-color="#08A5B5" stop-opacity=".05"/><stop offset="1" stop-color="#08A5B5" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wl-line" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#08A5B5" stop-opacity=".55"/><stop offset="1" stop-color="#08A5B5" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g>
+        <path d="M0 150 C 150 190, 250 330, 470 410 C 580 450, 700 470, 900 520 L 0 520 Z" fill="url(#wl-band)"/>
+        <path d="M0 108 C 175 150, 280 300, 500 392 C 610 438, 740 466, 900 506" stroke="url(#wl-line)" stroke-width="1.4"/>
+        <path d="M0 196 C 150 232, 250 352, 450 428 C 540 462, 640 486, 760 520" stroke="url(#wl-line)" stroke-width="1"/>
+        <path d="M0 238 C 120 274, 220 380, 390 448 C 450 472, 510 494, 570 520" stroke="url(#wl-line)" stroke-width=".8"/>
+      </g>
+    </svg>
+    <svg class="wave-r" viewBox="0 0 260 760" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="wr-band" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#08A5B5" stop-opacity=".17"/><stop offset="1" stop-color="#08A5B5" stop-opacity="0"/></linearGradient>
+        <linearGradient id="wr-line" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#08A5B5" stop-opacity=".48"/><stop offset="1" stop-color="#08A5B5" stop-opacity="0"/></linearGradient>
+      </defs>
+      <g>
+        <path d="M260 90 C 120 210, 70 390, 150 560 C 180 622, 225 680, 260 712 Z" fill="url(#wr-band)"/>
+        <path d="M260 40 C 100 180, 40 380, 128 568 C 162 640, 214 700, 260 742" stroke="url(#wr-line)" stroke-width="1.3"/>
+        <path d="M260 150 C 150 250, 112 400, 168 532 C 190 584, 224 630, 260 662" stroke="url(#wr-line)" stroke-width=".9"/>
+      </g>
+    </svg>
+    <div class="bg-warm" id="bg-warm"></div>
+  </div>
+
+  <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound">
+    <svg class="on" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+    <svg class="off" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5z" fill="currentColor"/><path d="m13 8 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+
+  <main class="stage" id="stage" data-state="loading">
+    <header class="brand r-brand">
+      <img src="assets/images/doctorshield-logo.svg" alt="DoctorShield" width="251" height="63">
+    </header>
+
+    <div class="scene">
+      <!-- Stage 01–03: welcome and gift -->
+      <section class="intro" id="intro" aria-labelledby="intro-title">
+        <h1 id="intro-title">A little something<br>for you, Doctor.</h1>
+        <p class="sub">Because those who care<br>deserve to be cared for.</p>
+
+        <div class="gift-zone">
+          <button class="gift" id="gift" type="button" aria-describedby="gift-hint">
+            <span class="sr-only">Unwrap your gift</span>
+            <span class="gift-art" id="gift-art" aria-hidden="true">
+              <span class="motes"><i style="left:12%;top:58%;animation-delay:-1s"></i><i style="left:22%;top:20%;animation-delay:-4.2s"></i><i style="left:84%;top:30%;animation-delay:-2.4s"></i><i style="left:90%;top:64%;animation-delay:-6.1s"></i><i style="left:66%;top:6%;animation-delay:-7.4s"></i><i style="left:6%;top:36%;animation-delay:-3.3s"></i><i style="left:40%;top:2%;animation-delay:-5.5s"></i></span>
+              <span class="gift-shadow"><span class="gift-shadow-idle"><img class="l" src="assets/gift-box/gb-shadow.webp" alt=""></span></span>
+              <span class="l bloom" id="bloom"></span>
+              <span class="rays l" id="rays"></span>
+              <span class="gift-float" id="gift-float">
+                <span class="gift-hover">
+                  <span class="gift-press" id="gift-press">
+                    <img class="l" src="assets/gift-box/gb-base.webp" alt="">
+                    <img class="l" src="assets/gift-box/gb-interior.webp" alt="">
+                    <span class="l glow-in" id="glow-in"></span>
+                    <img class="l" id="lid-shadow" src="assets/gift-box/gb-lid-shadow.webp" alt="">
+                    <img class="l" id="lid" src="assets/gift-box/gb-lid.webp" alt="">
+                    <span class="l rib-clip"><img class="l" id="rib-l" src="assets/gift-box/gb-ribbon-left.webp" alt=""><img class="l" id="rib-r" src="assets/gift-box/gb-ribbon-right.webp" alt=""></span>
+                    <span class="l" id="bow"><img class="l" src="assets/gift-box/gb-bow.webp" alt=""><span class="l bow-sheen" id="bow-sheen"></span></span>
+                  </span>
+                </span>
+              </span>
+              <span class="particles" id="particles"></span>
+            </span>
+          </button>
+          <p class="hint" id="gift-hint"><span class="dot" aria-hidden="true"></span><span class="t-tap">Tap to unwrap your gift</span><span class="t-click">Click to unwrap your gift</span><span class="t-key">Press Enter to unwrap your gift</span></p>
+        </div>
+      </section>
+
+      <!-- Stage 04–05: the e-book -->
+      <section class="reveal" id="reveal" aria-labelledby="thanks" tabindex="-1">
+        <div class="reveal-book r-item">
+          <div class="book-slot" id="book-slot">
+            <noscript><div class="book"><div class="book-front"><img src="assets/ebook/beyond-medical-indemnity-cover.webp" alt="Cover of the e-book Beyond Medical Indemnity"></div></div></noscript>
+          </div>
+        </div>
+        <div class="reveal-copy">
+          <h2 id="thanks" class="r-item" tabindex="-1">Thank you, Doctor.</h2>
+          <div class="bar r-item" aria-hidden="true"></div>
+          <p class="knowledge r-item"><span>A Year of Knowledge.</span><span class="teal">One Guide to Revisit.</span></p>
+          <p class="lede r-item">A resource to read, keep and share&nbsp;&ndash; with&nbsp;our&nbsp;thanks.</p>
+          <div class="actions r-item">
+            <a class="cta" id="cta" href="EBOOK_URL" target="_blank" rel="noopener">
+              Read your e-book
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5h8v8M15.5 4.5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <span class="sr-only">(opens in a new tab)</span>
+            </a>
+            <p class="cta-note" id="cta-note" role="status" hidden>The e-book link has not been added yet. Set it in config.js.</p>
+            <button class="replay" id="replay" type="button">
+              <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              Unwrap again
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <p class="sr-only" id="status" aria-live="polite"></p>
+  </main>
+
+  <!-- the e-book travels in its own layer during the opening, then settles into #book-slot -->
+  <div class="book-layer" aria-hidden="true">
+    <div class="book-clip" id="book-clip">
+      <div class="book" id="book">
+        <div class="book-back"></div>
+        <div class="book-top"></div>
+        <div class="book-pages"></div>
+        <div class="book-front"><img src="assets/ebook/beyond-medical-indemnity-cover.webp" alt="Cover of the e-book Beyond Medical Indemnity: What Every Healthcare Professional Needs to Know About Risk, Responsibility and Protection in Malaysia, by Japhire Gopi Kannan G" width="1418" height="2000"><div class="book-sheen" id="book-sheen"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+  (() => {
+    'use strict';
+    const $ = (s) => document.querySelector(s);
+    const stage = $('#stage'), gift = $('#gift'), art = $('#gift-art'), book = $('#book'), clip = $('#book-clip');
+    const slot = $('#book-slot'), layerClip = clip, statusEl = $('#status');
+    const reduceMQ = matchMedia('(prefers-reduced-motion: reduce)');
+    const cfg = window.DS_CAMPAIGN || {};
+    const EBOOK = (cfg.ebookUrl || '').trim();
+    const ebookReady = EBOOK && EBOOK !== 'EBOOK_URL';
+
+    // rim of the open box, in % of the gift artwork (see assets/gift-box)
+    const RIM = { L: [.09565, .315], B: [.46304, .0825], R: [.89891, .26875], F: [.55217, .5275] };
+
+    const EASE = {
+      out: 'cubic-bezier(.22,1,.36,1)',
+      outSoft: 'cubic-bezier(.2,0,0,1)',
+      inOut: 'cubic-bezier(.65,0,.35,1)',
+      lift: 'cubic-bezier(.2,.8,.3,1)',
+      away: 'cubic-bezier(.55,0,.8,.35)',
+    };
+
+    // ?slow=4 plays the whole sequence four times slower (for reviewing the motion)
+    const SLOW = Math.max(1, Math.min(20, +new URLSearchParams(location.search).get('slow') || 1));
+    let frozen = false;
+    const later = (fn, ms) => setTimeout(() => { if (!frozen) fn(); }, ms * SLOW);
+    let state = 'loading';
+    let running = [];
+    const setState = (s) => { state = s; stage.dataset.state = s; };
+    const A = (el, kf, opts) => { const o = Object.assign({ fill: 'both' }, opts); o.duration = (o.duration || 0) * SLOW; o.delay = (o.delay || 0) * SLOW; const a = el.animate(kf, o); running.push(a); return a; };
+    const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+
+    // ---------- sound: decoded early, silent until the first interaction ----------
+    const SND = { on: localStorage.getItem('ds-sound') !== 'off', ctx: null, gain: null, bufs: {} };
+    const soundBtn = $('#sound');
+    const paintSound = () => { soundBtn.setAttribute('aria-pressed', String(SND.on)); soundBtn.setAttribute('aria-label', SND.on ? 'Mute sound' : 'Turn sound on'); };
+    paintSound();
+    function audioInit() {
+      const AC = window.AudioContext || window.webkitAudioContext; if (!AC || SND.ctx) return;
+      try { SND.ctx = new AC(); } catch (e) { return; }
+      SND.gain = SND.ctx.createGain(); SND.gain.gain.value = SND.on ? 0.85 : 0; SND.gain.connect(SND.ctx.destination);
+      ['tap', 'ribbon', 'lid', 'reveal', 'settle'].forEach((n) => fetch('assets/sounds/' + n + '.wav').then((r) => r.arrayBuffer())
+        .then((ab) => new Promise((res, rej) => SND.ctx.decodeAudioData(ab, res, rej))).then((b) => { SND.bufs[n] = b; }).catch(() => {}));
+    }
+    const unlock = () => { audioInit(); if (SND.ctx && SND.ctx.state !== 'running') SND.ctx.resume().catch(() => {}); };
+    addEventListener('pointerdown', unlock, { capture: true }); addEventListener('keydown', unlock, { capture: true });
+    // play a cue ms after now, on the audio clock (respects ?slow)
+    function cue(name, ms = 0, vol = 1) {
+      if (!SND.ctx || !SND.bufs[name]) return;
+      const src = SND.ctx.createBufferSource(), g = SND.ctx.createGain(); g.gain.value = vol;
+      src.buffer = SND.bufs[name]; if (SLOW > 1) src.playbackRate.value = 1 / Math.min(SLOW, 2);
+      src.connect(g); g.connect(SND.gain); src.start(SND.ctx.currentTime + 0.02 + (ms * SLOW) / 1000);
+      (SND.live = SND.live || []).push(src); src.onended = () => { SND.live = SND.live.filter((x) => x !== src); };
+    }
+    soundBtn.addEventListener('click', () => {
+      SND.on = !SND.on; localStorage.setItem('ds-sound', SND.on ? 'on' : 'off'); paintSound(); unlock();
+      if (SND.gain) SND.gain.gain.setTargetAtTime(SND.on ? 0.85 : 0, SND.ctx.currentTime, 0.05);
+    });
+
+    // ---------- CTA ----------
+    const cta = $('#cta');
+    if (ebookReady) cta.href = EBOOK;
+    cta.addEventListener('click', (e) => {
+      if (!ebookReady) { e.preventDefault(); $('#cta-note').hidden = false; console.warn('[DoctorShield] Set ebookUrl in config.js'); }
+    });
+
+    // ---------- load: wait for the artwork, then one entrance sequence ----------
+    const ready = new Promise((r) => { if (document.readyState === 'complete') r(); else addEventListener('load', r, { once: true }); });
+    ready.then(() => setTimeout(audioInit, 300)); // decode in the background; nothing plays before a gesture
+    Promise.race([ready, wait(4000)]).then(() => Promise.race([new Promise((r) => requestAnimationFrame(() => r())), wait(120)])).then(() => {
+      document.documentElement.classList.add('is-ready');
+      setState('intro');
+      if (location.hash === '#ebook') { revealInstant(); return; } // direct link to the opened gift
+      if (!reduceMQ.matches) { // one satin glint across the bow after the box settles
+        const glint = () => { if (state === 'intro' && !document.hidden) $('#bow-sheen').animate([{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 1500, easing: 'ease-in-out' }); };
+        setTimeout(glint, 1700); setInterval(glint, 6500);
+      }
+    });
+
+    // ---------- open ----------
+    gift.addEventListener('click', open);
+    $('#skip').addEventListener('click', (e) => { e.preventDefault(); if (state === 'intro' || state === 'loading') revealInstant(); else $('#thanks').focus(); });
+    $('#replay').addEventListener('click', replay);
+
+    function rimPx(r) { return { L: [r.left + RIM.L[0] * r.width, r.top + RIM.L[1] * r.height], R: [r.left + RIM.R[0] * r.width, r.top + RIM.R[1] * r.height], F: [r.left + RIM.F[0] * r.width, r.top + RIM.F[1] * r.height] }; }
+    const poly = (pts) => 'polygon(' + pts.map(([x, y]) => `${x.toFixed(1)}px ${y.toFixed(1)}px`).join(', ') + ')';
+
+    function open() {
+      if (state !== 'intro') return;
+      if (reduceMQ.matches) return revealInstant();
+      setState('opening');
+      gift.setAttribute('aria-disabled', 'true');
+      gift.blur();
+
+      const a = art.getBoundingClientRect();
+      const s = slot.getBoundingClientRect();
+      const vw = innerWidth, vh = innerHeight;
+      document.getElementById('bg-warm').style.setProperty('--gx', ((a.left + a.width * .5) / vw * 100).toFixed(1) + '%');
+      document.getElementById('bg-warm').style.setProperty('--gy', ((a.top + a.height * .3) / vh * 100).toFixed(1) + '%');
+
+      // let the idle float come to rest from wherever it is
+      const fl = $('#gift-float'), sh = document.querySelector('.gift-shadow-idle');
+      const flT = getComputedStyle(fl).transform, shT = getComputedStyle(sh).transform, shO = getComputedStyle(sh).opacity;
+      fl.style.animation = 'none'; sh.style.animation = 'none';
+      A(fl, [{ transform: flT === 'none' ? 'none' : flT }, { transform: 'translateY(0)' }], { duration: 420, easing: EASE.out });
+      A(sh, [{ transform: shT === 'none' ? 'none' : shT, opacity: shO }, { transform: 'scale(1)', opacity: 1 }], { duration: 420, easing: EASE.out });
+
+      // 1 · the box answers the touch: quick press, soft release
+      unlock(); cue('tap', 0, .9);
+      A($('#gift-press'), [
+        { transform: 'scale(1)', easing: 'cubic-bezier(.3,0,.6,1)' }, { transform: 'scale(.958)', offset: .22, easing: 'cubic-bezier(.2,.9,.3,1.15)' }, { transform: 'scale(1.012)', offset: .62, easing: EASE.outSoft }, { transform: 'scale(1)' }
+      ], { duration: 620 });
+      A($('.intro h1'), [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-12px)', filter: 'blur(4px)' }], { duration: 460, delay: 160, easing: EASE.out });
+      A($('.intro .sub'), [{ opacity: 1, transform: 'none', filter: 'blur(0)' }, { opacity: 0, transform: 'translateY(-12px)', filter: 'blur(4px)' }], { duration: 460, delay: 220, easing: EASE.out });
+      A($('#gift-hint'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' });
+
+      // 2 · the bow slackens from its knot, the ribbon is drawn up and away, and the side bands slide up the box with it
+      cue('ribbon', 100, .75);
+      const bowEl = $('#bow'); bowEl.style.transformOrigin = '50% 24%';
+      A(bowEl, [
+        { transform: 'perspective(900px) translate(0,0) rotateX(0deg) rotate(0deg) scale(1,1)', opacity: 1, easing: 'cubic-bezier(.3,0,.4,1)' },
+        { transform: 'perspective(900px) translate(0,.4%) rotateX(0deg) rotate(-.8deg) scale(.9,1.03)', opacity: 1, offset: .26, easing: 'cubic-bezier(.4,0,.2,1)' },
+        { transform: 'perspective(900px) translate(0,-9%) rotateX(10deg) rotate(1.5deg) scale(.86,1.06)', opacity: 1, offset: .55, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { transform: 'perspective(900px) translate(9%,-30%) rotateX(24deg) rotate(8deg) scale(.8,.9)', opacity: .8, offset: .8, easing: 'cubic-bezier(.3,0,.5,1)' },
+        { transform: 'perspective(900px) translate(18%,-48%) rotateX(34deg) rotate(13deg) scale(.72,.8)', opacity: 0 }
+      ], { duration: 1150, delay: 100 });
+      A($('#bow-sheen'), [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 600, delay: 380, easing: 'ease-in-out' });
+      const slideUp = [
+        { transform: 'translateY(0)', opacity: 1, easing: 'cubic-bezier(.5,0,.35,1)' },
+        { transform: 'translateY(-27%)', opacity: 1, offset: .86 },
+        { transform: 'translateY(-31%)', opacity: 0 }
+      ];
+      A($('#rib-l'), slideUp, { duration: 660, delay: 400 });
+      A($('#rib-r'), slideUp, { duration: 660, delay: 420 });
+
+      // 3 · the lid: a small press, a lift that carries its weight, a beat of hang, then it is set aside
+      cue('lid', 950, .85);
+      A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 1060, easing: 'ease-out' });
+      A($('#lid'), [
+        { transform: 'perspective(1100px) translate(0,0) rotateX(0deg) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' },
+        { transform: 'perspective(1100px) translate(0,.5%) rotateX(0deg) rotate(0deg)', opacity: 1, offset: .08, easing: 'cubic-bezier(.45,0,.25,1)' },
+        { transform: 'perspective(1100px) translate(-.6%,-15%) rotateX(8deg) rotate(-3.2deg)', opacity: 1, offset: .42, easing: 'cubic-bezier(.3,0,.5,1)' },
+        { transform: 'perspective(1100px) translate(-.3%,-17%) rotateX(9deg) rotate(-2deg)', opacity: 1, offset: .54, easing: 'cubic-bezier(.55,0,.7,.4)' },
+        { transform: 'perspective(1100px) translate(20%,-33%) rotateX(17deg) rotate(6deg)', opacity: .9, offset: .78, easing: 'cubic-bezier(.3,0,.6,1)' },
+        { transform: 'perspective(1100px) translate(38%,-50%) rotateX(24deg) rotate(12deg)', opacity: 0 }
+      ], { duration: 1300, delay: 950 });
+
+      // 4 · warm light opens from inside; a few champagne-gold and teal motes drift up
+      A($('#glow-in'), [{ opacity: 0 }, { opacity: .55, offset: .4 }, { opacity: 1 }], { duration: 900, delay: 1150, easing: 'ease-out' });
+      A($('#bloom'), [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.45)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 1200, delay: 1200, easing: EASE.out });
+      A($('#rays'), [
+        { opacity: 0, transform: 'translateX(-50%) scaleY(.4) rotate(-2deg)' },
+        { opacity: .45, transform: 'translateX(-50%) scaleY(1) rotate(0deg)', offset: .42 },
+        { opacity: 0, transform: 'translateX(-50%) scaleY(1.08) rotate(1.5deg)' }
+      ], { duration: 2300, delay: 1220, easing: 'ease-out' });
+      A($('#bg-warm'), [{ opacity: 0 }, { opacity: .75, offset: .4 }, { opacity: .32 }], { duration: 2900, delay: 1180, easing: 'ease-out' });
+      later(() => particles(), 1450);
+
+      // 5 · the e-book rises out of the box
+      const fw = s.width, fh = s.height, fcx = s.left + fw / 2, fcy = s.top + fh / 2;
+      Object.assign(book.style, { left: s.left + 'px', top: s.top + 'px', width: fw + 'px', height: fh + 'px' });
+      const s1 = (0.34 * a.width) / fw;
+      const cx = a.left + 0.505 * a.width;
+      const startTop = a.top + 0.555 * a.height, endBottom = a.top + 0.43 * a.height;
+      const y0 = startTop + (s1 * .94 * fh) / 2 - fcy, y1 = endBottom - (s1 * fh) / 2 - fcy, x0 = cx - fcx;
+      const rim = rimPx(a);
+      const clipV = [[0, 0], [vw, 0], [vw, rim.R[1]], rim.R, rim.F, rim.L, [0, rim.L[1]]];
+      const clipOpen = [[0, 0], [vw, 0], [vw, vh * 2], [vw, vh * 2], [vw / 2, vh * 2], [0, vh * 2], [0, vh * 2]];
+      clip.style.clipPath = poly(clipV);
+      // ---- one choreographed trajectory: position on a curved path, scale and turn, sampled from the live layout ----
+      const rest = 'translate(0px, 0px) scale(1) perspective(1600px) rotateX(0deg) rotateY(-16deg)';
+      const BT = 1480, BD = 2100;
+      const bez = (x1, y1, x2, y2) => (x) => { let t = x; for (let i = 0; i < 8; i++) { const cx = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x, dx = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - cx / dx)); } return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3; };
+      const ease = bez(.4, 0, .22, 1);          // soft start from inside the box, long weightless landing
+      const smooth = (v) => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+      const s0 = s1 * .94;
+      const yApex = y1 - 0.22 * a.height;          // control point straight above the box: the book leaves vertically
+      const lift = 0.05 * fh;                       // approach the final spot from slightly above, then settle down into it
+      const P = [[x0, y0], [x0, yApex], [0, -lift], [0, 0]];
+      const cub = (k, e) => (1 - e) ** 3 * P[0][k] + 3 * (1 - e) ** 2 * e * P[1][k] + 3 * (1 - e) * e * e * P[2][k] + e ** 3 * P[3][k];
+      const N = 48, frames = []; let tClear = .6, tTop = .2;
+      const rimTop = Math.min(rim.L[1], rim.R[1]);
+      for (let i = 0; i <= N; i++) {
+        const t = i / N, e = ease(t), sp = smooth((e - .1) / .9);
+        const sc = s0 + (1 - s0) * sp, x = cub(0, e), y = cub(1, e);
+        const rx = 22 * (1 - smooth(e / .85)), ry = -22 + 6 * e + 7 * Math.sin(Math.PI * e) * (1 - e * .4);
+        frames.push({ opacity: 1, transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)}) perspective(1600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)` });
+        const cy = fcy + y, half = sc * fh / 2;
+        if (tTop === .2 && cy - half < rim.F[1] - 0.02 * a.height) tTop = t;   // top of the book appears above the rim
+        if (tClear === .6 && cy + half < rimTop) tClear = t;                     // whole book has left the box
+      }
+      frames[N].transform = rest;
+      A(book, frames, { duration: BD, delay: BT, easing: 'linear' });
+      const tc = BT + tClear * BD, tt = BT + tTop * BD;
+      A(clip, [{ clipPath: poly(clipV) }, { clipPath: poly(clipV), offset: tClear }, { clipPath: poly(clipOpen), offset: Math.min(1, tClear + .02) }, { clipPath: poly(clipOpen) }], { duration: BD, delay: BT, easing: 'linear', fill: 'forwards' });
+      cue('reveal', tt - 80, .8);
+
+      // ---- the box steps back as the book leaves it; the words arrive as the book decelerates ----
+      A(art, [{ opacity: 1, transform: 'none' }, { opacity: .6, transform: 'translateY(2%) scale(.975)', offset: .45 }, { opacity: 0, transform: 'translateY(5%) scale(.93)' }], { duration: 950, delay: tc - 60, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+      A($('#book-sheen'), [{ backgroundPosition: '-150% 0' }, { backgroundPosition: '250% 0' }], { duration: 1050, delay: BT + BD - 650, easing: 'cubic-bezier(.45,0,.25,1)' });
+      cue('settle', BT + BD - 260, .7);
+      revealCopy(BT + BD * .62);
+      later(() => setState('revealing'), tc);
+      later(finish, BT + BD + 40);
+    }
+
+    let vpW = innerWidth, vpH = innerHeight;
+    addEventListener('resize', () => {
+      const big = Math.abs(innerWidth - vpW) > 2 || Math.abs(innerHeight - vpH) > 120; vpW = innerWidth; vpH = innerHeight;
+      if (!big || (state !== 'opening' && state !== 'revealing')) return;
+      running.forEach((x) => { try { x.finish(); } catch (e) {} });
+      setState('revealing'); finish();
+    });
+
+    function revealCopy(delay) {
+      const items = document.querySelectorAll('.reveal-copy .r-item');
+      A(document.querySelector('.reveal-book'), [{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, delay - 640), fill: 'forwards' });
+      const group = [0, 0, 1, 1, 2];
+      items.forEach((el, i) => A(el, [
+        { opacity: 0, transform: 'translateY(14px)', filter: 'blur(4px)' },
+        { opacity: 1, transform: 'none', filter: 'blur(0)' }
+      ], { duration: 620, delay: delay + group[i] * 120, easing: 'cubic-bezier(.16,1,.3,1)' }));
+    }
+
+    // ?debug=1 → window.__ds.scrub(ms) freezes the opening at a moment (after starting it)
+    if (new URLSearchParams(location.search).get('debug')) {
+      window.__ds = {
+        scrub(t) { frozen = true; running.forEach((x) => { x.pause(); x.currentTime = t * SLOW; }); stage.dataset.state = t >= 2800 ? 'revealing' : 'opening'; },
+        open: () => open(),
+      };
+    }
+
+    function settleBook() {
+      // hand the book over to the layout: same transform as the in-flight end pose
+      book.getAnimations().forEach((x) => x.cancel());
+      running = running.filter((x) => x.effect.target !== book);
+      book.removeAttribute('style');
+      slot.appendChild(book);
+      clip.style.clipPath = '';
+    }
+
+    function finish() {
+      if (state !== 'revealing') return;
+      settleBook();
+      setState('revealed');
+      statusEl.textContent = 'Your gift is open: the Beyond Medical Indemnity e-book.';
+      $('#thanks').focus({ preventScroll: true });
+    }
+
+    // reduced motion, skip link, or no animation support: a quiet cross-fade
+    function revealInstant() {
+      setState('revealing'); cue('settle', 150, .7);
+      gift.setAttribute('aria-disabled', 'true');
+      A($('#intro'), [{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out' });
+      settleBook();
+      A(document.querySelector('.reveal-book'), [{ opacity: 0 }, { opacity: 1 }], { duration: 480, delay: 200, easing: 'ease-out' });
+      document.querySelectorAll('.reveal-copy .r-item').forEach((el) => A(el, [{ opacity: 0 }, { opacity: 1 }], { duration: 480, delay: 260, easing: 'ease-out' }));
+      setTimeout(() => { setState('revealed'); statusEl.textContent = 'Your gift is open: the Beyond Medical Indemnity e-book.'; $('#thanks').focus({ preventScroll: true }); }, 760);
+    }
+
+    function particles() {
+      const host = $('#particles'), small = innerWidth < 600, W = art.clientWidth, H = art.clientHeight;
+      const gold = ['#F1DDAE', '#E2C489', '#D2AE6E', '#FFF3D6'], teal = ['#08A5B5', '#7FD3DB'];
+      const spawn = (kind, delay) => {
+        const p = document.createElement('i'); p.className = kind;
+        const size = kind === 'bokeh' ? 10 + Math.random() * 10 : kind === 'star' ? 2 + Math.random() * 1.5 : 2.5 + Math.random() * 3;
+        const col = kind === 'teal' ? teal[Math.random() * 2 | 0] : gold[Math.random() * 4 | 0];
+        Object.assign(p.style, { width: size + 'px', height: (kind === 'star' ? size * 3 : size) + 'px', background: kind === 'bokeh' ? `radial-gradient(circle, ${col}, rgba(255,240,210,0) 70%)` : col,
+          left: (43 + Math.random() * 15) + '%', top: (22 + Math.random() * 12) + '%' });
+        host.appendChild(p);
+        const dx = (Math.random() - .5) * .55 * W, dy = -(.28 + Math.random() * .5) * H, sway = (Math.random() - .5) * .08 * W, rot = (Math.random() - .5) * 220;
+        const peak = kind === 'bokeh' ? .45 : 1;
+        const an = p.animate([
+          { transform: 'translate(0,0) rotate(0) scale(.5)', opacity: 0 },
+          { transform: `translate(${(dx * .3 + sway).toFixed(1)}px,${(dy * .3).toFixed(1)}px) rotate(${(rot * .3) | 0}deg) scale(1)`, opacity: peak, offset: .22 },
+          { transform: `translate(${(dx * .62 - sway).toFixed(1)}px,${(dy * .62).toFixed(1)}px) rotate(${(rot * .6) | 0}deg) scale(.9)`, opacity: peak * .55, offset: .5 },
+          { transform: `translate(${(dx * .82 + sway * .5).toFixed(1)}px,${(dy * .84).toFixed(1)}px) rotate(${(rot * .85) | 0}deg) scale(1)`, opacity: peak * .9, offset: .72 },
+          { transform: `translate(${dx.toFixed(1)}px,${dy.toFixed(1)}px) rotate(${rot | 0}deg) scale(.7)`, opacity: 0 }
+        ], { duration: (kind === 'bokeh' ? 2600 : 1900 + Math.random() * 900) * SLOW, delay: delay * SLOW, easing: 'cubic-bezier(.22,.6,.3,1)', fill: 'both' });
+        an.onfinish = () => p.remove();
+      };
+      const n = small ? 12 : 18;
+      for (let i = 0; i < n; i++) spawn(i % 6 === 0 ? 'teal' : i % 3 === 0 ? 'star' : 'mote', (i < n / 2 ? 0 : 420) + Math.random() * 260);
+      for (let i = 0; i < (small ? 2 : 3); i++) spawn('bokeh', 120 + i * 260);
+    }
+
+    // final presentation: the book leans gently toward the pointer (desktop only)
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduceMQ.matches) {
+      const rb = document.querySelector('.reveal-book');
+      rb.addEventListener('pointermove', (e) => { if (state !== 'revealed') return; const r = rb.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+        book.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg'); book.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg'); });
+      rb.addEventListener('pointerleave', () => { book.style.removeProperty('--ry'); book.style.removeProperty('--rx'); });
+    }
+
+    function replay() {
+      if (state !== 'revealed') return;
+      if (location.hash === '#ebook') history.replaceState(null, '', location.pathname + location.search);
+      (SND.live || []).forEach((x) => { try { x.stop(); } catch (e) {} }); SND.live = [];
+      running.forEach((x) => x.cancel());
+      running = [];
+      $('#particles').replaceChildren();
+      // book back to the travelling layer, hidden
+      layerClip.appendChild(book);
+      book.removeAttribute('style');
+      $('#gift-float').style.animation = ''; document.querySelector('.gift-shadow-idle').style.animation = '';
+      $('#cta-note').hidden = true;
+      statusEl.textContent = '';
+      setState('intro');
+      gift.removeAttribute('aria-disabled');
+      if (!reduceMQ.matches) {
+        A(art, [{ opacity: 0, transform: 'translateY(18px) scale(.985)' }, { opacity: 1, transform: 'none' }], { duration: 900, easing: EASE.out });
+        A($('.intro h1'), [{ opacity: 0, transform: 'translateY(12px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 520, easing: EASE.out });
+        A($('.intro .sub'), [{ opacity: 0, transform: 'translateY(12px)', filter: 'blur(4px)' }, { opacity: 1, transform: 'none', filter: 'blur(0)' }], { duration: 520, delay: 100, easing: EASE.out });
+        A($('#gift-hint'), [{ opacity: 0 }, { opacity: 1 }], { duration: 400, delay: 600, easing: 'ease-out' });
+        setTimeout(() => { running = running.filter((x) => { if (x.playState === 'finished') { x.cancel(); return false; } return true; }); }, 1200);
+      }
+      gift.focus({ preventScroll: true });
+    }
+  })();
+  </script>
+</body>
+</html>

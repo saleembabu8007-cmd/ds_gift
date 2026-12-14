@@ -642,7 +642,7 @@
       A($('#gift-hint'), [{ opacity: 1 }, { opacity: 0 }], { duration: 200, easing: 'ease-out' });
 
       // 2 · the bow slackens from its knot, the ribbon is drawn up and away, and the side bands slide up the box with it
-      cue('ribbon', 100, .75);
+      cue('ribbon', 50, .75);
       const bowEl = $('#bow'); bowEl.style.transformOrigin = '50% 24%';
       A(bowEl, [
         { transform: 'perspective(900px) translate(0,0) rotateX(0deg) rotate(0deg) scale(1,1)', opacity: 1, easing: 'cubic-bezier(.3,0,.4,1)' },
@@ -650,19 +650,19 @@
         { transform: 'perspective(900px) translate(0,-9%) rotateX(10deg) rotate(1.5deg) scale(.86,1.06)', opacity: 1, offset: .55, easing: 'cubic-bezier(.4,0,.6,1)' },
         { transform: 'perspective(900px) translate(9%,-30%) rotateX(24deg) rotate(8deg) scale(.8,.9)', opacity: .8, offset: .8, easing: 'cubic-bezier(.3,0,.5,1)' },
         { transform: 'perspective(900px) translate(18%,-48%) rotateX(34deg) rotate(13deg) scale(.72,.8)', opacity: 0 }
-      ], { duration: 1150, delay: 100 });
-      A($('#bow-sheen'), [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 600, delay: 380, easing: 'ease-in-out' });
+      ], { duration: 880, delay: 60 });
+      A($('#bow-sheen'), [{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 520, delay: 280, easing: 'ease-in-out' });
       const slideUp = [
         { transform: 'translateY(0)', opacity: 1, easing: 'cubic-bezier(.5,0,.35,1)' },
         { transform: 'translateY(-27%)', opacity: 1, offset: .86 },
         { transform: 'translateY(-31%)', opacity: 0 }
       ];
-      A($('#rib-l'), slideUp, { duration: 660, delay: 400 });
-      A($('#rib-r'), slideUp, { duration: 660, delay: 420 });
+      A($('#rib-l'), slideUp, { duration: 560, delay: 300 });
+      A($('#rib-r'), slideUp, { duration: 560, delay: 320 });
 
       // 3 · the lid: a small press, a lift that carries its weight, a beat of hang, then it is set aside
-      cue('lid', 950, .85);
-      A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 1060, easing: 'ease-out' });
+      cue('lid', 760, .85);
+      A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 860, easing: 'ease-out' });
       A($('#lid'), [
         { transform: 'perspective(1100px) translate(0,0) rotateX(0deg) rotate(0deg)', opacity: 1, easing: 'cubic-bezier(.4,0,.6,1)' },
         { transform: 'perspective(1100px) translate(0,.5%) rotateX(0deg) rotate(0deg)', opacity: 1, offset: .08, easing: 'cubic-bezier(.45,0,.25,1)' },
@@ -670,18 +670,18 @@
         { transform: 'perspective(1100px) translate(-.3%,-17%) rotateX(9deg) rotate(-2deg)', opacity: 1, offset: .54, easing: 'cubic-bezier(.55,0,.7,.4)' },
         { transform: 'perspective(1100px) translate(20%,-33%) rotateX(17deg) rotate(6deg)', opacity: .9, offset: .78, easing: 'cubic-bezier(.3,0,.6,1)' },
         { transform: 'perspective(1100px) translate(38%,-50%) rotateX(24deg) rotate(12deg)', opacity: 0 }
-      ], { duration: 1300, delay: 950 });
+      ], { duration: 1250, delay: 760 });
 
       // 4 · warm light opens from inside; a few champagne-gold and teal motes drift up
-      A($('#glow-in'), [{ opacity: 0 }, { opacity: .55, offset: .4 }, { opacity: 1 }], { duration: 900, delay: 1150, easing: 'ease-out' });
-      A($('#bloom'), [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.45)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 1200, delay: 1200, easing: EASE.out });
+      A($('#glow-in'), [{ opacity: 0 }, { opacity: .55, offset: .4 }, { opacity: 1 }], { duration: 900, delay: 980, easing: 'ease-out' });
+      A($('#bloom'), [{ opacity: 0, transform: 'translate(-50%,-50%) scale(.45)' }, { opacity: 1, transform: 'translate(-50%,-50%) scale(1)' }], { duration: 1200, delay: 1020, easing: EASE.out });
       A($('#rays'), [
         { opacity: 0, transform: 'translateX(-50%) scaleY(.4) rotate(-2deg)' },
         { opacity: .45, transform: 'translateX(-50%) scaleY(1) rotate(0deg)', offset: .42 },
         { opacity: 0, transform: 'translateX(-50%) scaleY(1.08) rotate(1.5deg)' }
-      ], { duration: 2300, delay: 1220, easing: 'ease-out' });
-      A($('#bg-warm'), [{ opacity: 0 }, { opacity: .75, offset: .4 }, { opacity: .32 }], { duration: 2900, delay: 1180, easing: 'ease-out' });
-      later(() => particles(), 1450);
+      ], { duration: 2300, delay: 1040, easing: 'ease-out' });
+      A($('#bg-warm'), [{ opacity: 0 }, { opacity: .75, offset: .4 }, { opacity: .32 }], { duration: 2900, delay: 1000, easing: 'ease-out' });
+      later(() => particles(), 1300);
 
       // 5 · the e-book rises out of the box
       const fw = s.width, fh = s.height, fcx = s.left + fw / 2, fcy = s.top + fh / 2;
@@ -694,43 +694,76 @@
       const clipV = [[0, 0], [vw, 0], [vw, rim.R[1]], rim.R, rim.F, rim.L, [0, rim.L[1]]];
       const clipOpen = [[0, 0], [vw, 0], [vw, vh * 2], [vw, vh * 2], [vw / 2, vh * 2], [0, vh * 2], [0, vh * 2]];
       clip.style.clipPath = poly(clipV);
-      const riseFrom = `translate(${x0}px, ${y0}px) scale(${(s1 * .94).toFixed(4)}) perspective(1600px) rotateX(22deg) rotateY(-22deg)`;
-      const riseTo = `translate(${x0}px, ${y1}px) scale(${s1.toFixed(4)}) perspective(1600px) rotateX(7deg) rotateY(-12deg)`;
+      // ---- the e-book: Phase A rises vertically in the centre, settles, then Phase B carries it to its place ----
       const rest = 'translate(0px, 0px) scale(1) perspective(1600px) rotateX(0deg) rotateY(-16deg)';
-      const BT = 1450, BD = 2300;
-      const mid = `translate(${(x0 * .5).toFixed(1)}px, ${(y1 * .5).toFixed(1)}px) scale(${(s1 + (1 - s1) * .5).toFixed(4)}) perspective(1600px) rotateX(3deg) rotateY(-14deg)`;
-      A(book, [
-        { opacity: 1, transform: riseFrom },
-        { opacity: 1, transform: riseTo, offset: .4 },
-        { opacity: 1, transform: mid, offset: .7 },
-        { opacity: 1, transform: rest }
-      ], { duration: BD, delay: BT, easing: 'cubic-bezier(.45,0,.2,1)' });
-      cue('reveal', 2050, .8);
+      const BT = 1500;                       // book starts rising as the lid clears
+      const TA = 1000, TS = 400, TB = 1000;  // rise · settle · travel (ms)
+      const bez = (x1, y1, x2, y2) => (x) => { let t = x; for (let k = 0; k < 8; k++) { const cx2 = 3 * x1 * t * (1 - t) ** 2 + 3 * x2 * t * t * (1 - t) + t ** 3 - x, dx = 3 * x1 * (1 - t) ** 2 + 6 * (x2 - x1) * t * (1 - t) + 3 * (1 - x2) * t * t; if (Math.abs(dx) < 1e-6) break; t = Math.min(1, Math.max(0, t - cx2 / dx)); } return 3 * y1 * t * (1 - t) ** 2 + 3 * y2 * t * t * (1 - t) + t ** 3; };
+      const easeA = bez(.3, 0, .2, 1);       // gentle lift, controlled deceleration
+      const easeB = bez(.62, 0, .22, 1);     // smooth acceleration out of the pause, soft arrival
+      const sm = (v) => { v = Math.min(1, Math.max(0, v)); return v * v * (3 - 2 * v); };
+      const lerp = (p, q, t) => p + (q - p) * t;
+      const s0 = s1 * .94, sA = s1 * 1.28;
+      const rimTop = Math.min(rim.L[1], rim.R[1]);
+      const yA = (rimTop - 0.035 * a.height) - (sA * fh) / 2 - fcy;   // whole book just clear of the rim, centred over the box
+      const yS = y0;                                                   // starting centre (hidden inside the box)
+      const total = TA + TS + TB, N = 84, frames = [];
+      let tTop = TA * .3;
+      for (let k = 0; k <= N; k++) {
+        const tau = (k / N) * total; let x, y, sc, rx, ry;
+        if (tau <= TA) {                                   // Phase A: straight up, centred
+          const p = easeA(tau / TA);
+          x = x0; y = lerp(yS, yA, p); sc = lerp(s0, sA, sm(p)); rx = lerp(20, 4, p); ry = lerp(-18, -8, p);
+          if (tTop === TA * .3 && fcy + y - (sc * fh) / 2 < rim.F[1]) tTop = tau;
+        } else if (tau <= TA + TS) {                      // a breath at the centre: rises 4px and comes back
+          const q = (tau - TA) / TS;
+          x = x0; y = yA - 4 * (1 - Math.cos(2 * Math.PI * q)) / 2; sc = sA; rx = lerp(4, 3, sm(q)); ry = lerp(-8, -6, sm(q));
+        } else {                                           // Phase B: centre → final place, on a shallow arc
+          const r = easeB((tau - TA - TS) / TB);
+          x = lerp(x0, 0, r); y = lerp(yA, 0, r) - 0.035 * fh * Math.sin(Math.PI * r); sc = lerp(sA, 1, r); rx = lerp(3, 0, r); ry = lerp(-6, -16, r);
+        }
+        frames.push({ opacity: 1, transform: `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) scale(${sc.toFixed(4)}) perspective(1600px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)` });
+      }
+      frames[N].transform = rest;
+      A(book, frames, { duration: total, delay: BT, easing: 'linear' });
+      // the rim mask lifts once the whole book is out of the box
+      const fA = TA / total;
+      A(clip, [{ clipPath: poly(clipV) }, { clipPath: poly(clipV), offset: fA }, { clipPath: poly(clipOpen), offset: fA + .02 }, { clipPath: poly(clipOpen) }], { duration: total, delay: BT, easing: 'linear', fill: 'forwards' });
+      cue('reveal', BT + tTop - 60, .8);
+      // light passes over the cover while it is presented in the centre
+      A($('#book-sheen'), [{ backgroundPosition: '-150% 0' }, { backgroundPosition: '250% 0' }], { duration: 900, delay: BT + TA - 250, easing: 'cubic-bezier(.45,0,.25,1)' });
 
-      // 6 · as the book clears the rim the box quietly recedes and the words arrive
-      const T6 = 2600;
-      A(clip, [{ clipPath: poly(clipV) }, { clipPath: poly(clipOpen) }], { duration: 500, delay: 2350, easing: 'ease-in', fill: 'forwards' });
-      A(art, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(4%) scale(.94)' }], { duration: 850, delay: 2400, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
-      A($('#book-sheen'), [{ backgroundPosition: '-150% 0' }, { backgroundPosition: '250% 0' }], { duration: 1000, delay: 3250, easing: 'ease-in-out' });
-      cue('settle', 3450, .75);
-      revealCopy(3050);
-      later(() => setState('revealing'), T6);
-      later(finish, BT + BD + 60);
+      // ---- Phase B: the box recedes as the book leaves the centre; words arrive as it lands ----
+      const TBs = BT + TA + TS;
+      A(art, [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'translateY(5%) scale(.93)' }], { duration: 850, delay: TBs - 50, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+      later(() => setState('revealing'), TBs);
+      revealCopy(TBs + 600);
+      cue('settle', TBs + TB - 200, .7);
+      later(finish, BT + total + 40);
     }
+
+    let vpW = innerWidth, vpH = innerHeight;
+    addEventListener('resize', () => {
+      const big = Math.abs(innerWidth - vpW) > 2 || Math.abs(innerHeight - vpH) > 120; vpW = innerWidth; vpH = innerHeight;
+      if (!big || (state !== 'opening' && state !== 'revealing')) return;
+      running.forEach((x) => { try { x.finish(); } catch (e) {} });
+      setState('revealing'); finish();
+    });
 
     function revealCopy(delay) {
       const items = document.querySelectorAll('.reveal-copy .r-item');
       A(document.querySelector('.reveal-book'), [{ opacity: 1 }, { opacity: 1 }], { duration: 1, delay: Math.max(0, delay - 640), fill: 'forwards' });
+      const group = [0, 0, 1, 1, 2];
       items.forEach((el, i) => A(el, [
-        { opacity: 0, transform: 'translateY(12px)', filter: 'blur(4px)' },
+        { opacity: 0, transform: 'translateY(14px)', filter: 'blur(4px)' },
         { opacity: 1, transform: 'none', filter: 'blur(0)' }
-      ], { duration: 520, delay: delay + i * 100, easing: EASE.out }));
+      ], { duration: 620, delay: delay + group[i] * 120, easing: 'cubic-bezier(.16,1,.3,1)' }));
     }
 
     // ?debug=1 → window.__ds.scrub(ms) freezes the opening at a moment (after starting it)
     if (new URLSearchParams(location.search).get('debug')) {
       window.__ds = {
-        scrub(t) { frozen = true; running.forEach((x) => { x.pause(); x.currentTime = t * SLOW; }); stage.dataset.state = t >= 2600 ? 'revealing' : 'opening'; },
+        scrub(t) { frozen = true; running.forEach((x) => { x.pause(); x.currentTime = t * SLOW; }); stage.dataset.state = t >= 2900 ? 'revealing' : 'opening'; },
         open: () => open(),
       };
     }
