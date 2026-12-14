@@ -4,17 +4,14 @@
   DoctorShield · 2026 Year-End Appreciation Email
   Subject: A Year-End Gift from DoctorShield: A Year of Knowledge
 
-  BEFORE SENDING — replace every placeholder (search for the capitalised names):
-  1. CAMPAIGN_PAGE_URL ... CTA link (4 places: hero + gift section, each Outlook VML + HTML button)
-  2. IMAGE_BASE_URL ...... HTTPS folder where /assets images are hosted, no trailing slash
-                           (8 occurrences, incl. CSS backgrounds and the Outlook VML hero fill)
-  3. Footer: optional slots for the registered address and the permission reminder are marked
-     with HTML comments; they render nothing until filled in.
-  3. Images to host at IMAGE_BASE_URL:
-       - ds-logo.png                  (753 x 189, shown at 168 x 42 and 120 x 30)
-       - ds-yearend-hero-bg.jpg       (1200 x 1400, shown at 600 x 700)
-       - ds-yearend-gift-box.png      (760 x 600 transparent PNG, shown at 380 x 300)
-       - ds-yearend-gift-band-bg.jpg  (1200 x 800, gift section background)
+  PRODUCTION STATUS
+  - Images: hosted at ../assets/
+      ds-logo.png, ds-yearend-hero-bg.jpg, ds-yearend-gift-box.png, ds-yearend-gift-band-bg.jpg
+      (8 references incl. CSS backgrounds, background attributes and the Outlook VML hero fill)
+  - CTA link (4 places: hero + gift section, each Outlook VML + HTML button):
+      https://dsgift.vercel.app/02_Interactive_Webpage/  (temporary; replace when the final page URL is confirmed)
+  - Unsubscribe / view-in-browser: removed on request; your email platform must add its own unsubscribe link.
+  - Footer: optional slots for the registered address and permission reminder are HTML comments (render nothing).
 -->
 <!-- LOCAL PREVIEW ONLY: images point to ../assets. Send "YearEnd Appreciation - 2026.html", not this file. -->
 <head>
@@ -120,7 +117,7 @@
                   <tr>
                     <td align="center" style="padding:16px 20px 0 20px;">
                       <!-- Gift box: transparent PNG, 2x -->
-                      <img class="hero-gift" src="../assets/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a champagne-gold ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
+                      <img class="hero-gift" src="../assets/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a red satin ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
                     </td>
                   </tr>
                   <tr>

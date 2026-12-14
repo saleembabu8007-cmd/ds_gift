@@ -4,17 +4,14 @@
   DoctorShield · 2026 Year-End Appreciation Email
   Subject: A Year-End Gift from DoctorShield: A Year of Knowledge
 
-  BEFORE SENDING — replace every placeholder (search for the capitalised names):
-  1. CTA link (4 places) currently https://dsgift.vercel.app/02_Interactive_Webpage/ (temporary, replace with the final page URL)
-  2. IMAGE_BASE_URL ...... HTTPS folder where /assets images are hosted, no trailing slash
-                           (8 occurrences, incl. CSS backgrounds and the Outlook VML hero fill)
-  3. Footer: optional slots for the registered address and the permission reminder are marked
-     with HTML comments; they render nothing until filled in.
-  3. Images to host at IMAGE_BASE_URL:
-       - ds-logo.png                  (753 x 189, shown at 168 x 42 and 120 x 30)
-       - ds-yearend-hero-bg.jpg       (1200 x 1400, shown at 600 x 700)
-       - ds-yearend-gift-box.png      (760 x 600 transparent PNG, shown at 380 x 300)
-       - ds-yearend-gift-band-bg.jpg  (1200 x 800, gift section background)
+  PRODUCTION STATUS
+  - Images: hosted at https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/
+      ds-logo.png, ds-yearend-hero-bg.jpg, ds-yearend-gift-box.png, ds-yearend-gift-band-bg.jpg
+      (8 references incl. CSS backgrounds, background attributes and the Outlook VML hero fill)
+  - CTA link (4 places: hero + gift section, each Outlook VML + HTML button):
+      https://dsgift.vercel.app/02_Interactive_Webpage/  (temporary; replace when the final page URL is confirmed)
+  - Unsubscribe / view-in-browser: removed on request; your email platform must add its own unsubscribe link.
+  - Footer: optional slots for the registered address and permission reminder are HTML comments (render nothing).
 -->
 <head>
   <meta charset="utf-8">
@@ -93,17 +90,17 @@
 
           <!-- ============ A · HERO ============ -->
           <tr>
-            <td align="center" valign="top" bgcolor="#E4F4F6" background="IMAGE_BASE_URL/ds-yearend-hero-bg.jpg" style="background-color:#E4F4F6; background-image:url('IMAGE_BASE_URL/ds-yearend-hero-bg.jpg'); background-position:center top; background-size:cover; background-repeat:no-repeat;">
+            <td align="center" valign="top" bgcolor="#E4F4F6" background="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-hero-bg.jpg" style="background-color:#E4F4F6; background-image:url('https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-hero-bg.jpg'); background-position:center top; background-size:cover; background-repeat:no-repeat;">
               <!--[if gte mso 9]>
               <v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true" stroke="false" style="width:600px;height:700px;">
-                <v:fill type="frame" src="IMAGE_BASE_URL/ds-yearend-hero-bg.jpg" color="#E4F4F6" />
+                <v:fill type="frame" src="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-hero-bg.jpg" color="#E4F4F6" />
                 <v:textbox inset="0,0,0,0">
               <![endif]-->
               <div>
                 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                   <tr>
                     <td align="center" style="padding:38px 0 0 0;">
-                      <img src="IMAGE_BASE_URL/ds-logo.png" width="168" height="42" alt="DoctorShield" style="display:block; width:168px; height:42px; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:20px; font-weight:700; line-height:42px; color:#132766;">
+                      <img src="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-logo.png" width="168" height="42" alt="DoctorShield" style="display:block; width:168px; height:42px; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:20px; font-weight:700; line-height:42px; color:#132766;">
                     </td>
                   </tr>
                   <tr>
@@ -119,7 +116,7 @@
                   <tr>
                     <td align="center" style="padding:16px 20px 0 20px;">
                       <!-- Gift box: transparent PNG, 2x -->
-                      <img class="hero-gift" src="IMAGE_BASE_URL/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a champagne-gold ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
+                      <img class="hero-gift" src="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-gift-box.png" width="380" height="300" alt="A gift for you: a teal box tied with a red satin ribbon" style="display:block; width:380px; max-width:100%; height:auto; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:16px; line-height:24px; font-weight:600; color:#132766; text-align:center;">
                     </td>
                   </tr>
                   <tr>
@@ -165,7 +162,7 @@
 
           <!-- ============ C + D · GIFT ANNOUNCEMENT & CTA ============ -->
           <tr>
-            <td class="px band" align="left" valign="top" bgcolor="#EDF7F8" background="IMAGE_BASE_URL/ds-yearend-gift-band-bg.jpg" style="padding:52px 56px 56px 56px; background-color:#EDF7F8; background-image:url('IMAGE_BASE_URL/ds-yearend-gift-band-bg.jpg'); background-position:right bottom; background-size:cover; background-repeat:no-repeat;">
+            <td class="px band" align="left" valign="top" bgcolor="#EDF7F8" background="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-gift-band-bg.jpg" style="padding:52px 56px 56px 56px; background-color:#EDF7F8; background-image:url('https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-yearend-gift-band-bg.jpg'); background-position:right bottom; background-size:cover; background-repeat:no-repeat;">
               <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">
                 <tr>
                   <td align="left" style="padding:0;">
@@ -222,7 +219,7 @@
           <!-- ============ F · FOOTER ============ -->
           <tr>
             <td class="px foot" align="center" style="padding:36px 56px 40px 56px; background-color:#F6F9FB; border-top:1px solid #E3EAEE;">
-              <img src="IMAGE_BASE_URL/ds-logo.png" width="120" height="30" alt="DoctorShield" style="display:block; width:120px; height:30px; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:30px; color:#132766;">
+              <img src="https://my-individualindemnity.doctorshield.com/assets/marketing-email/dec/ds-logo.png" width="120" height="30" alt="DoctorShield" style="display:block; width:120px; height:30px; margin:0 auto; font-family:Arial, Helvetica, sans-serif; font-size:14px; font-weight:700; line-height:30px; color:#132766;">
               <p style="margin:14px 0 0 0; font-family:'Inter', Arial, Helvetica, sans-serif; font-size:12px; line-height:18px; font-weight:600; letter-spacing:1.2px; text-transform:uppercase; color:#132766;">Defined by trust. Driven by purpose.</p>
 
               <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0">

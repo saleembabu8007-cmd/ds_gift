@@ -346,6 +346,7 @@
     .cta:hover { background: #05707B; }
     .cta:active { transform: scale(.96); }
     .cta:focus-visible { outline: 3px solid var(--navy); outline-offset: 3px; }
+    .replay[hidden] { display: none !important; }
     .replay {
       display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px;
       border: 0; background: none; cursor: pointer; border-radius: 6px;
@@ -513,7 +514,7 @@
               <span class="sr-only">(opens in a new tab)</span>
             </a>
             <p class="cta-note" id="cta-note" role="status" hidden>The e-book link has not been added yet. Set it in config.js.</p>
-            <button class="replay" id="replay" type="button">
+            <button class="replay" id="replay" type="button" hidden>
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M4 10a6 6 0 1 0 1.8-4.3M4 3.5v3.2h3.2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
               Unwrap again
             </button>
