@@ -225,12 +225,24 @@
     .particles i.bokeh { filter: blur(3px); }
     .particles i.star { border-radius: 1px; box-shadow: 0 0 6px rgba(255,236,190,.9); }
 
+    /* resting state: a soft pool of light behind the box and a few slow, star-shaped glints in the brand palette */
+    .halo { position: absolute; left: 50%; top: 52%; width: 118%; height: 96%; transform: translate(-50%, -50%); pointer-events: none;
+      background: radial-gradient(closest-side, rgba(255,255,255,.95), rgba(222,244,247,.55) 52%, rgba(8,165,181,.06) 72%, rgba(8,165,181,0) 80%); }
     .motes { position: absolute; inset: -10% -14%; pointer-events: none; }
-    .motes i { position: absolute; width: 4px; height: 4px; border-radius: 50%; background: var(--gold-soft); opacity: 0; }
+    .motes i { position: absolute; width: var(--s, 14px); height: var(--s, 14px); opacity: 0; }
+    .motes i::before { content: ""; position: absolute; inset: -60%; border-radius: 50%; background: radial-gradient(closest-side, var(--g, rgba(255,238,200,.85)), rgba(255,240,205,0)); }
+    .motes i::after, .particles i.star::after { content: ""; position: absolute; inset: 0; background: var(--c, #F6E6BC);
+      clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%); }
+    .burst-ring { position: absolute; left: 50%; top: 30%; width: 70%; height: 26%; transform: translate(-50%, -50%) scale(.3); border-radius: 50%;
+      border: 1.5px solid rgba(255,244,220,.9); box-shadow: 0 0 18px rgba(255,236,200,.7), inset 0 0 14px rgba(178,232,238,.6); opacity: 0; pointer-events: none; }
     @media (prefers-reduced-motion: no-preference) {
-      [data-state="intro"] .motes i { animation: mote 9s ease-in-out infinite; }
+      [data-state="intro"] .motes i { animation: twinkle var(--d, 4.6s) ease-in-out var(--dl, 0s) infinite; }
+      [data-state="intro"] .halo { animation: halo 5.6s ease-in-out infinite; }
     }
-    @keyframes mote { 0% { transform: translateY(0); opacity: 0; } 25% { opacity: .75; } 75% { opacity: .55; } 100% { transform: translateY(-46px); opacity: 0; } }
+    @keyframes twinkle { 0%, 100% { opacity: 0; transform: scale(.3) rotate(0deg); } 25% { opacity: 1; transform: scale(1) rotate(22deg); } 45% { opacity: .9; transform: scale(.88) rotate(34deg); } 62% { opacity: 1; transform: scale(1) rotate(42deg); } 85% { opacity: 0; transform: scale(.4) rotate(58deg); } }
+    @keyframes halo { 0%, 100% { opacity: .85; transform: translate(-50%, -50%) scale(.98); } 50% { opacity: 1; transform: translate(-50%, -50%) scale(1.03); } }
+    .particles i.star { border-radius: 0; background: radial-gradient(closest-side, rgba(255,246,222,.55), rgba(255,246,222,0)); }
+    .particles i.star::after { inset: 22%; }
 
     /* ---------- book (shared by the rise, the flight and the final slot) ---------- */
     .book-layer { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
@@ -296,7 +308,7 @@
       transform: perspective(1600px) rotateX(var(--rx, 0deg)) rotateY(calc(-16deg + var(--ry, 0deg)));
       transition: transform .6s var(--ease-out); }
     /* sound toggle */
-    .sound { position: fixed; z-index: 15; top: max(env(safe-area-inset-top), clamp(14px, 3.4vh, 38px)); right: max(env(safe-area-inset-right), var(--pad-x));
+    .sound { position: absolute; z-index: 15; top: max(env(safe-area-inset-top), clamp(14px, 3.4vh, 38px)); right: max(env(safe-area-inset-right), var(--pad-x));
       width: 44px; height: 44px; border: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer;
       background: rgba(255,255,255,.55); color: var(--navy); box-shadow: 0 0 0 1px rgba(19,39,102,.08);
       opacity: 0; transition: opacity .6s var(--ease-out), background-color .15s ease-out; }
@@ -437,12 +449,11 @@
     <div class="bg-warm" id="bg-warm"></div>
   </div>
 
+  <main class="stage" id="stage" data-state="loading">
   <button class="sound" id="sound" type="button" aria-pressed="true" aria-label="Sound">
     <svg class="on" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5z" fill="currentColor"/><path d="M13 7.2a4 4 0 0 1 0 5.6M15.2 5a7 7 0 0 1 0 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
     <svg class="off" viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M3.5 7.5h2.8L10 4.5v11l-3.7-3H3.5z" fill="currentColor"/><path d="m13 8 4 4m0-4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
   </button>
-
-  <main class="stage" id="stage" data-state="loading">
     <header class="brand r-brand">
       <img src="assets/images/doctorshield-logo.svg" alt="DoctorShield" width="251" height="63">
     </header>
@@ -457,7 +468,8 @@
           <button class="gift" id="gift" type="button" aria-describedby="gift-hint">
             <span class="sr-only">Unwrap your gift</span>
             <span class="gift-art" id="gift-art" aria-hidden="true">
-              <span class="motes"><i style="left:12%;top:58%;animation-delay:-1s"></i><i style="left:22%;top:20%;animation-delay:-4.2s"></i><i style="left:84%;top:30%;animation-delay:-2.4s"></i><i style="left:90%;top:64%;animation-delay:-6.1s"></i><i style="left:66%;top:6%;animation-delay:-7.4s"></i><i style="left:6%;top:36%;animation-delay:-3.3s"></i><i style="left:40%;top:2%;animation-delay:-5.5s"></i></span>
+              <span class="halo"></span>
+              <span class="motes"><i style="left:10%;top:52%;--s:18px;--c:#F6E6BC;--dl:-0s;--d:5.2s"></i><i style="left:22%;top:14%;--s:13px;--c:#FFFFFF;--dl:-1.4s;--d:5.6s"></i><i style="left:82%;top:20%;--s:20px;--c:#F6E6BC;--dl:-2.6s;--d:5s"></i><i style="left:90%;top:60%;--s:12px;--c:#7FD7E0;--dl:-0.7s;--d:6s;--g:rgba(127,215,224,.6)"></i><i style="left:66%;top:2%;--s:14px;--c:#FFFFFF;--dl:-3.3s;--d:5.4s"></i><i style="left:5%;top:28%;--s:11px;--c:#7FD7E0;--dl:-2.1s;--d:6.4s;--g:rgba(127,215,224,.6)"></i><i style="left:37%;top:-2%;--s:12px;--c:#F6E6BC;--dl:-4.2s;--d:5.8s"></i><i style="left:95%;top:38%;--s:10px;--c:#FFFFFF;--dl:-1.9s;--d:4.8s"></i><i style="left:16%;top:80%;--s:10px;--c:#FFFFFF;--dl:-3.6s;--d:6.2s"></i><i style="left:86%;top:84%;--s:12px;--c:#F6E6BC;--dl:-0.9s;--d:5.6s"></i></span>
               <span class="gift-shadow"><span class="gift-shadow-idle"><img class="l" src="assets/gift-box/gb-shadow.webp" alt=""></span></span>
               <span class="l bloom" id="bloom"></span>
               <span class="rays l" id="rays"></span>
@@ -474,6 +486,7 @@
                   </span>
                 </span>
               </span>
+              <span class="burst-ring" id="burst-ring"></span>
               <span class="particles" id="particles"></span>
             </span>
           </button>
@@ -494,7 +507,7 @@
           <p class="knowledge r-item"><span>A Year of Knowledge.</span><span class="teal">One Guide to Revisit.</span></p>
           <p class="lede r-item">A resource to read, keep and share&nbsp;&ndash; with&nbsp;our&nbsp;thanks.</p>
           <div class="actions r-item">
-            <a class="cta" id="cta" href="EBOOK_URL" target="_blank" rel="noopener">
+            <a class="cta" id="cta" href="https://publuu.com/flip-book/954592/2680535" target="_blank" rel="noopener">
               Read your e-book
               <svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M7.5 4.5h8v8M15.5 4.5 5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
               <span class="sr-only">(opens in a new tab)</span>
@@ -598,9 +611,18 @@
       document.documentElement.classList.add('is-ready');
       setState('intro');
       if (location.hash === '#ebook') { revealInstant(); return; } // direct link to the opened gift
+      if (window.__ds && new URLSearchParams(location.search).get('auto')) setTimeout(open, 400); // debug: start the opening on load
       if (!reduceMQ.matches) { // one satin glint across the bow after the box settles
         const glint = () => { if (state === 'intro' && !document.hidden) $('#bow-sheen').animate([{ backgroundPosition: '-160% 0' }, { backgroundPosition: '260% 0' }], { duration: 1500, easing: 'ease-in-out' }); };
         setTimeout(glint, 1700); setInterval(glint, 6500);
+        let nudgeAnim = null;
+        const nudge = () => { if (state !== 'intro' || document.hidden || gift.matches(':hover') || document.activeElement === gift) return;
+          const p = $('#gift-press'); nudgeAnim = p.animate([
+            { transform: 'rotate(0deg) translateY(0)' }, { transform: 'rotate(-1.4deg) translateY(-.8%)', offset: .22 },
+            { transform: 'rotate(1.1deg) translateY(-.4%)', offset: .48 }, { transform: 'rotate(-.45deg) translateY(0)', offset: .72 }, { transform: 'rotate(0deg) translateY(0)' }
+          ], { duration: 950, easing: 'cubic-bezier(.37,0,.63,1)' }); };
+        setTimeout(() => { nudge(); setInterval(nudge, 7000); }, 4200);
+        gift.addEventListener('click', () => { if (nudgeAnim) nudgeAnim.cancel(); }, { capture: true });
       }
     });
 
@@ -660,6 +682,10 @@
       A($('#rib-l'), slideUp, { duration: 560, delay: 300 });
       A($('#rib-r'), slideUp, { duration: 560, delay: 320 });
 
+      A($('#burst-ring'), [
+        { opacity: 0, transform: 'translate(-50%,-50%) scale(.3)' }, { opacity: .85, transform: 'translate(-50%,-50%) scale(.8)', offset: .3 },
+        { opacity: 0, transform: 'translate(-50%,-50%) scale(1.6)' }
+      ], { duration: 1100, delay: 1000, easing: 'cubic-bezier(.16,1,.3,1)' });
       // 3 · the lid: a small press, a lift that carries its weight, a beat of hang, then it is set aside
       cue('lid', 760, .85);
       A($('#lid-shadow'), [{ opacity: 1 }, { opacity: 0 }], { duration: 420, delay: 860, easing: 'ease-out' });
@@ -801,13 +827,14 @@
       const gold = ['#F1DDAE', '#E2C489', '#D2AE6E', '#FFF3D6'], teal = ['#08A5B5', '#7FD3DB'];
       const spawn = (kind, delay) => {
         const p = document.createElement('i'); p.className = kind;
-        const size = kind === 'bokeh' ? 10 + Math.random() * 10 : kind === 'star' ? 2 + Math.random() * 1.5 : 2.5 + Math.random() * 3;
+        const size = kind === 'bokeh' ? 10 + Math.random() * 10 : kind === 'star' ? 12 + Math.random() * 10 : 2.5 + Math.random() * 3;
         const col = kind === 'teal' ? teal[Math.random() * 2 | 0] : gold[Math.random() * 4 | 0];
-        Object.assign(p.style, { width: size + 'px', height: (kind === 'star' ? size * 3 : size) + 'px', background: kind === 'bokeh' ? `radial-gradient(circle, ${col}, rgba(255,240,210,0) 70%)` : col,
+        Object.assign(p.style, { width: size + 'px', height: size + 'px', background: kind === 'star' ? '' : kind === 'bokeh' ? `radial-gradient(circle, ${col}, rgba(255,240,210,0) 70%)` : col,
           left: (43 + Math.random() * 15) + '%', top: (22 + Math.random() * 12) + '%' });
         host.appendChild(p);
         const dx = (Math.random() - .5) * .55 * W, dy = -(.28 + Math.random() * .5) * H, sway = (Math.random() - .5) * .08 * W, rot = (Math.random() - .5) * 220;
         const peak = kind === 'bokeh' ? .45 : 1;
+        if (kind === 'star') p.style.setProperty('--c', Math.random() < .7 ? '#FFF4D6' : '#FFFFFF');
         const an = p.animate([
           { transform: 'translate(0,0) rotate(0) scale(.5)', opacity: 0 },
           { transform: `translate(${(dx * .3 + sway).toFixed(1)}px,${(dy * .3).toFixed(1)}px) rotate(${(rot * .3) | 0}deg) scale(1)`, opacity: peak, offset: .22 },
@@ -818,7 +845,7 @@
         an.onfinish = () => p.remove();
       };
       const n = small ? 12 : 18;
-      for (let i = 0; i < n; i++) spawn(i % 6 === 0 ? 'teal' : i % 3 === 0 ? 'star' : 'mote', (i < n / 2 ? 0 : 420) + Math.random() * 260);
+      for (let i = 0; i < n; i++) spawn(i % 5 === 0 ? 'teal' : i % 2 === 0 ? 'star' : 'mote', (i < n / 2 ? 0 : 380) + Math.random() * 300);
       for (let i = 0; i < (small ? 2 : 3); i++) spawn('bokeh', 120 + i * 260);
     }
 

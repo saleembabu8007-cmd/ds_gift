@@ -11,5 +11,5 @@
              While it still reads "EBOOK_URL", the button shows a short notice instead of opening anything.
 */
 window.DS_CAMPAIGN = {
-  ebookUrl: "EBOOK_URL"
+  ebookUrl: "https://publuu.com/flip-book/954592/2680535"
 };
